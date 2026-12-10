@@ -1,0 +1,26 @@
+{
+  "name": "primarg",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "npm run test:data && npm run test:browser",
+    "test:data": "python -m unittest discover -s tests -v",
+    "test:browser": "node --test tests/initial-screen.test.js"
+  },
+  "dependencies": {
+    "@xyflow/react": "13.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "puppeteer-core": "24.43.1",
+    "vite": "8.4.2"
+  }
+}

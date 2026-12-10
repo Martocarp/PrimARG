@@ -1,0 +1,91 @@
+:root {
+  color-scheme: dark;
+  font-family: Cabin, system-ui, sans-serif;
+  color: #f2ede3;
+  background: #161715;
+  --surface: #292b26;
+  --sand: #baa588;
+  --muted: #b8b8ad;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 260px;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.app-header {
+  padding: clamp(16px, 3vw, 32px);
+  padding-bottom: 0;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  letter-spacing: 0.06em;
+}
+
+.app-header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.graph {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.raw-material {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 128px;
+  margin: 0;
+}
+
+.raw-material img {
+  display: block;
+  border: 1.5px solid var(--sand);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.raw-material figcaption {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.react-flow .react-flow__controls {
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: #393b34;
+  --xy-controls-button-color: #f2ede3;
+  --xy-controls-button-border-color: #393b34;
+  overflow: hidden;
+  border: 1px solid #393b34;
+  border-radius: 8px;
+}
+
+.react-flow .react-flow__controls-button {
+  width: 42px;
+  height: 42px;
+}
+
+.react-flow .react-flow__controls-button:focus-visible,
+.react-flow__attribution a:focus-visible {
+  outline: 2px solid #74b9e6;
+  outline-offset: -3px;
+}

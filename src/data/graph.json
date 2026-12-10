@@ -1,0 +1,3018 @@
+{
+  "schemaVersion": 1,
+  "rootIds": [
+    "petroleo",
+    "soja",
+    "maiz",
+    "madera",
+    "algodon"
+  ],
+  "nodes": [
+    {
+      "id": "petroleo",
+      "name": "Petróleo",
+      "type": "MP",
+      "origins": [
+        "P"
+      ],
+      "description": "Mezcla natural de hidrocarburos extraída de yacimientos subterráneos. Su composición varía y permite obtener combustibles, materiales de pavimentación y materias primas para la industria química.",
+      "sourceIds": [
+        "P02",
+        "P12"
+      ],
+      "geography": "AR",
+      "notes": "Petróleo crudo; no incluye gas natural como raíz."
+    },
+    {
+      "id": "refinacion",
+      "name": "Refinación",
+      "type": "PR",
+      "origins": [
+        "P"
+      ],
+      "description": "El petróleo se calienta y se separa en fracciones según sus temperaturas de ebullición. Después, distintas operaciones transforman, purifican y mezclan componentes para obtener productos comerciales.",
+      "sourceIds": [
+        "P01",
+        "P13"
+      ],
+      "geography": "AR",
+      "notes": "Incluye destilación, conversión y tratamiento; no es una operación única."
+    },
+    {
+      "id": "nafta_base",
+      "name": "Nafta base fósil",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Mezcla de corrientes livianas de refinería acondicionadas para formular combustible de motores nafteros. Puede recibir componentes oxigenados para cumplir las especificaciones del producto terminado.",
+      "sourceIds": [
+        "P01",
+        "X02"
+      ],
+      "geography": "AR-S",
+      "notes": "Base previa a la mezcla seleccionada; no confundir con nafta petroquímica."
+    },
+    {
+      "id": "gasoil_fosil",
+      "name": "Gasoil fósil",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Fracción combustible obtenida y acondicionada a partir del petróleo. Se utiliza como base para formular gasoil comercial destinado a motores diésel de distintos vehículos.",
+      "sourceIds": [
+        "P01",
+        "P02",
+        "X02"
+      ],
+      "geography": "AR-S",
+      "notes": "Base fósil; no equivale siempre a combustible comercial mezclado."
+    },
+    {
+      "id": "asfalto",
+      "name": "Asfalto",
+      "type": "PE",
+      "origins": [
+        "P"
+      ],
+      "description": "Ligante viscoso procedente de fracciones pesadas del petróleo. Puede combinarse con agregados minerales para construir pavimentos y emplearse en determinados sistemas de impermeabilización.",
+      "sourceIds": [
+        "P02",
+        "P01"
+      ],
+      "geography": "I",
+      "notes": "Ligante asfáltico, no mezcla asfáltica completa."
+    },
+    {
+      "id": "nafta_petroquimica",
+      "name": "Nafta petroquímica",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Corriente de hidrocarburos livianos obtenida en refinerías. Según su composición, puede alimentar procesos que producen olefinas o compuestos aromáticos para fabricar materiales industriales.",
+      "sourceIds": [
+        "P01",
+        "P03",
+        "P07",
+        "P14"
+      ],
+      "geography": "AR",
+      "notes": "Familia de cortes; craqueo y reformado pueden requerir cortes diferentes."
+    },
+    {
+      "id": "craqueo_vapor",
+      "name": "Craqueo con vapor",
+      "type": "PR",
+      "origins": [
+        "P"
+      ],
+      "description": "Los hidrocarburos se calientan intensamente en presencia de vapor para romper moléculas grandes. La mezcla resultante se enfría y separa para recuperar distintas olefinas.",
+      "sourceIds": [
+        "P03"
+      ],
+      "geography": "I",
+      "notes": "No se acredita alimentación con nafta de una planta argentina específica."
+    },
+    {
+      "id": "etileno",
+      "name": "Etileno",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Hidrocarburo gaseoso de dos átomos de carbono que sirve como unidad básica para fabricar polietileno y como precursor de otros productos, entre ellos el etilenglicol.",
+      "sourceIds": [
+        "P03",
+        "P04",
+        "P06"
+      ],
+      "geography": "I",
+      "notes": "También se obtiene de etano; ruta petrolera no exclusiva."
+    },
+    {
+      "id": "propileno",
+      "name": "Propileno",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Hidrocarburo gaseoso de tres átomos de carbono que se obtiene por diversas rutas petroquímicas y puede unirse en cadenas largas para formar polipropileno.",
+      "sourceIds": [
+        "P03",
+        "P15"
+      ],
+      "geography": "I",
+      "notes": "También puede provenir del craqueo catalítico u otras rutas."
+    },
+    {
+      "id": "polietileno",
+      "name": "Polietileno (PE)",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Familia de plásticos fabricados al unir moléculas de etileno. Las diferencias entre sus grados permiten producir películas flexibles, envases rígidos y recubrimientos protectores.",
+      "sourceIds": [
+        "P04",
+        "P15",
+        "P16"
+      ],
+      "geography": "AR-S",
+      "notes": "LDPE, LLDPE y HDPE no son intercambiables sin comprobar grado. Ecoplas registra capacidad local histórica (2017); no confirma la ruta de alimentación ni la operación actual."
+    },
+    {
+      "id": "polipropileno",
+      "name": "Polipropileno (PP)",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Plástico obtenido al unir moléculas de propileno. Es ligero y puede moldearse en objetos resistentes, incluidos recipientes de uso doméstico y diversas piezas industriales.",
+      "sourceIds": [
+        "P04",
+        "P05",
+        "P15",
+        "P16"
+      ],
+      "geography": "AR-S",
+      "notes": "Usar grado apto para la aplicación. Ecoplas registra capacidad local histórica (2017); no confirma la ruta de alimentación ni la operación actual."
+    },
+    {
+      "id": "bolsas_pe",
+      "name": "Bolsas de polietileno",
+      "type": "PE",
+      "origins": [
+        "P"
+      ],
+      "description": "Bolsas flexibles obtenidas al formar películas de polietileno y luego cortarlas y sellarlas. Sus propiedades dependen del tipo de resina y del espesor.",
+      "sourceIds": [
+        "P04",
+        "P15"
+      ],
+      "geography": "I",
+      "notes": "No todas las bolsas son de PE."
+    },
+    {
+      "id": "recipientes_pp",
+      "name": "Recipientes de polipropileno",
+      "type": "PE",
+      "origins": [
+        "P"
+      ],
+      "description": "Envases moldeados a partir de polipropileno fundido. Algunos grados cumplen requisitos para estar en contacto con alimentos y permiten fabricar recipientes reutilizables o descartables.",
+      "sourceIds": [
+        "P05",
+        "P15"
+      ],
+      "geography": "I",
+      "notes": "La aptitud alimentaria depende de formulación y regulación."
+    },
+    {
+      "id": "etilenglicol",
+      "name": "Etilenglicol (MEG)",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Líquido industrial que suele producirse oxidando etileno y haciendo reaccionar el óxido resultante con agua. Es uno de los componentes químicos necesarios para fabricar PET.",
+      "sourceIds": [
+        "P06",
+        "P09"
+      ],
+      "geography": "I",
+      "notes": "MEG, no mezcla indiscriminada de glicoles."
+    },
+    {
+      "id": "paraxileno",
+      "name": "Paraxileno",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Compuesto aromático recuperado de corrientes petroquímicas ricas en xilenos. Su separación selectiva permite obtener una materia prima utilizada en la fabricación de ácido tereftálico.",
+      "sourceIds": [
+        "P07",
+        "P08"
+      ],
+      "geography": "I",
+      "notes": "No se acredita aquí producción local de paraxileno puro."
+    },
+    {
+      "id": "acido_tereftalico",
+      "name": "Ácido tereftálico purificado (PTA)",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Compuesto obtenido por oxidación del paraxileno y posterior purificación. Reacciona con etilenglicol para formar las cadenas características del tereftalato de polietileno, conocido como PET.",
+      "sourceIds": [
+        "P08",
+        "P09"
+      ],
+      "geography": "I",
+      "notes": "PTA requiere calidad de polimerización."
+    },
+    {
+      "id": "pet",
+      "name": "PET",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Poliéster termoplástico producido por reacciones entre etilenglicol y ácido tereftálico purificado. Sus diferentes grados se emplean para fabricar botellas, películas y fibras textiles.",
+      "sourceIds": [
+        "P09",
+        "P10",
+        "P16"
+      ],
+      "geography": "AR-S",
+      "notes": "Ruta PTA+MEG; alternativa DMT no desplegada. Grados botella y fibra distintos. Ecoplas registra capacidad local histórica (2017); no confirma la ruta de alimentación ni la operación actual."
+    },
+    {
+      "id": "botellas_pet",
+      "name": "Botellas de PET",
+      "type": "PE",
+      "origins": [
+        "P"
+      ],
+      "description": "Envases obtenidos al moldear preformas de PET y expandirlas dentro de moldes. Se utilizan frecuentemente para envasar agua, bebidas y otros productos compatibles.",
+      "sourceIds": [
+        "P10",
+        "P11"
+      ],
+      "geography": "I",
+      "notes": "Tapas y etiquetas no son necesariamente PET."
+    },
+    {
+      "id": "fibra_poliester",
+      "name": "Fibra de poliéster",
+      "type": "MI",
+      "origins": [
+        "P"
+      ],
+      "description": "Fibra sintética obtenida al hilar PET fundido de grado textil y orientar sus filamentos. Puede procesarse en hilos y combinarse con fibras naturales.",
+      "sourceIds": [
+        "P09",
+        "A10"
+      ],
+      "geography": "I",
+      "notes": "Para mezcla íntima con algodón, usar fibra corta compatible."
+    },
+    {
+      "id": "prendas_poliester",
+      "name": "Prendas de poliéster",
+      "type": "PE",
+      "origins": [
+        "P"
+      ],
+      "description": "Ropa fabricada con tejidos de poliéster, obtenidos mediante hilatura o preparación de filamentos, tejido, acabado y confección. Suele ofrecer resistencia y secado relativamente rápido.",
+      "sourceIds": [
+        "P09",
+        "A04",
+        "A05"
+      ],
+      "geography": "I",
+      "notes": "Prenda cuya fibra principal es poliéster; no implica exclusividad de accesorios."
+    },
+    {
+      "id": "soja",
+      "name": "Soja",
+      "type": "MP",
+      "origins": [
+        "S"
+      ],
+      "description": "Semilla oleaginosa rica en proteínas y aceite, cultivada en Argentina. Puede procesarse para obtener alimentos, ingredientes de alimentación animal, combustibles y otros materiales industriales.",
+      "sourceIds": [
+        "S01",
+        "S10",
+        "X03"
+      ],
+      "geography": "AR",
+      "notes": "Grano; no harina desgrasada ni aceite."
+    },
+    {
+      "id": "extraccion_soja",
+      "name": "Extracción de aceite de soja",
+      "type": "PR",
+      "origins": [
+        "S"
+      ],
+      "description": "Los granos se limpian, preparan y laminan para liberar su aceite mediante prensado o extracción con solvente. El material sólido restante se acondiciona como harina.",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "geography": "AR-S",
+      "notes": "Ruta industrial seleccionada por solvente; prensado es alternativa, no requisito simultáneo."
+    },
+    {
+      "id": "aceite_crudo_soja",
+      "name": "Aceite crudo de soja",
+      "type": "MI",
+      "origins": [
+        "S"
+      ],
+      "description": "Aceite separado de los granos mediante extracción. Contiene triglicéridos y componentes menores que deben retirarse o acondicionarse según su destino alimentario, químico o energético.",
+      "sourceIds": [
+        "S01",
+        "S03"
+      ],
+      "geography": "AR-S",
+      "notes": "Antes de desgomado; no apto automáticamente para consumo ni biodiésel."
+    },
+    {
+      "id": "aceite_soja",
+      "name": "Aceite refinado de soja",
+      "type": "PE",
+      "origins": [
+        "S"
+      ],
+      "description": "Aceite vegetal acondicionado para consumo mediante eliminación de gomas, impurezas, pigmentos y olores. Se utiliza en preparaciones culinarias y como ingrediente de alimentos elaborados.",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "geography": "AR-S",
+      "notes": "Grado alimentario; existen otras calidades y refinaciones."
+    },
+    {
+      "id": "harina_soja",
+      "name": "Harina de soja para alimentación animal",
+      "type": "MI",
+      "origins": [
+        "S"
+      ],
+      "description": "Material rico en proteínas que permanece tras extraer el aceite de soja. Se trata térmicamente y se acondiciona para incorporarlo a raciones de animales.",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S11"
+      ],
+      "geography": "AR",
+      "notes": "No confundir con harina alimentaria humana ni soja cruda molida."
+    },
+    {
+      "id": "lecitina_soja",
+      "name": "Lecitina de soja",
+      "type": "PE",
+      "origins": [
+        "S"
+      ],
+      "description": "Mezcla de fosfolípidos recuperada durante el desgomado del aceite de soja. Ayuda a estabilizar mezclas y modificar la fluidez de distintos productos alimentarios.",
+      "sourceIds": [
+        "S03",
+        "S04"
+      ],
+      "geography": "I",
+      "notes": "La lecitina alimentaria requiere secado, purificación y especificaciones."
+    },
+    {
+      "id": "transesterificacion",
+      "name": "Transesterificación",
+      "type": "PR",
+      "origins": [
+        "S"
+      ],
+      "description": "Los triglicéridos de un aceite acondicionado reaccionan con un alcohol en presencia de un catalizador. Se forman ésteres combustibles y glicerol que después se separan.",
+      "sourceIds": [
+        "S05"
+      ],
+      "geography": "AR-S",
+      "notes": "Ruta con metanol habitual; aceite previamente acondicionado; existen otros alcoholes."
+    },
+    {
+      "id": "biodiesel",
+      "name": "Biodiésel",
+      "type": "PE",
+      "origins": [
+        "S"
+      ],
+      "description": "Combustible formado por ésteres de ácidos grasos obtenidos a partir de aceites o grasas. Debe purificarse y cumplir especificaciones antes de mezclarse con gasoil.",
+      "sourceIds": [
+        "S05",
+        "S10",
+        "X02"
+      ],
+      "geography": "AR",
+      "notes": "No es aceite vegetal sin transformar; producto también insumo."
+    },
+    {
+      "id": "glicerina",
+      "name": "Glicerina",
+      "type": "MI",
+      "origins": [
+        "S"
+      ],
+      "description": "Compuesto líquido también llamado glicerol, recuperable como coproducto de la producción de biodiésel. Puede destinarse a usos industriales después de eliminar impurezas y acondicionarlo.",
+      "sourceIds": [
+        "S05",
+        "S06"
+      ],
+      "geography": "I",
+      "notes": "La corriente cruda no es apta para cosméticos; se requiere purificación."
+    },
+    {
+      "id": "crema_humectante",
+      "name": "Crema humectante con glicerina",
+      "type": "PE",
+      "origins": [
+        "S"
+      ],
+      "description": "Preparación cosmética que puede incorporar glicerina purificada para ayudar a retener agua en la piel. Su formulación incluye otros ingredientes y controles de calidad.",
+      "sourceIds": [
+        "S06",
+        "S07"
+      ],
+      "geography": "I",
+      "notes": "Glicerina es un aporte funcional, no el único insumo ni origen de toda crema."
+    },
+    {
+      "id": "extracto_soja",
+      "name": "Extracto acuoso de soja",
+      "type": "MI",
+      "origins": [
+        "S"
+      ],
+      "description": "Líquido obtenido al hidratar, triturar y extraer componentes de los granos con agua, seguido de separación y calentamiento. Contiene proteínas y otros nutrientes dispersos.",
+      "sourceIds": [
+        "S08",
+        "S09"
+      ],
+      "geography": "I",
+      "notes": "Base sin formular para bebida o tofu; no bebida comercial azucarada."
+    },
+    {
+      "id": "tofu",
+      "name": "Tofu",
+      "type": "PE",
+      "origins": [
+        "S"
+      ],
+      "description": "Alimento obtenido al coagular las proteínas del extracto de soja caliente y separar parte del líquido. El gel puede prensarse para alcanzar distintas consistencias.",
+      "sourceIds": [
+        "S09"
+      ],
+      "geography": "I",
+      "notes": "Requiere coagulante apto, por ejemplo sales de calcio o magnesio."
+    },
+    {
+      "id": "bebida_soja",
+      "name": "Bebida de soja",
+      "type": "PE",
+      "origins": [
+        "S"
+      ],
+      "description": "Bebida vegetal elaborada con extracto de soja acondicionado, homogeneizado y tratado térmicamente. Puede incorporar otros ingredientes según la formulación y debe envasarse de manera higiénica.",
+      "sourceIds": [
+        "S08"
+      ],
+      "geography": "I",
+      "notes": "No equivale a leche animal ni a base universal para tofu."
+    },
+    {
+      "id": "maiz",
+      "name": "Maíz",
+      "type": "MP",
+      "origins": [
+        "M"
+      ],
+      "description": "Cereal cultivado en Argentina cuyo grano aporta principalmente almidón, además de proteínas, aceite y fibra. Se aprovecha mediante distintos procesos alimentarios, energéticos e industriales.",
+      "sourceIds": [
+        "M01",
+        "M04",
+        "X03"
+      ],
+      "geography": "AR",
+      "notes": "Grano de maíz; no toda variedad sirve igualmente para cada producto."
+    },
+    {
+      "id": "molienda_humeda",
+      "name": "Molienda húmeda de maíz",
+      "type": "PR",
+      "origins": [
+        "M"
+      ],
+      "description": "Los granos se ablandan por remojo y se muelen en agua. Operaciones de separación recuperan almidón, germen, proteínas y fibra como corrientes aprovechables industrialmente.",
+      "sourceIds": [
+        "M01",
+        "M02",
+        "M06"
+      ],
+      "geography": "AR",
+      "notes": "Incluye separación por tamices y densidad; no equivale a molienda seca."
+    },
+    {
+      "id": "almidon_maiz",
+      "name": "Almidón de maíz",
+      "type": "MI",
+      "origins": [
+        "M"
+      ],
+      "description": "Carbohidrato de reserva del grano, formado por cadenas de glucosa. Se separa mediante molienda húmeda y puede utilizarse como espesante, precursor de azúcares o adhesivo.",
+      "sourceIds": [
+        "M01",
+        "M06",
+        "M08"
+      ],
+      "geography": "AR",
+      "notes": "Puede venderse como fécula; se cuenta como intermedio por su función en el grafo."
+    },
+    {
+      "id": "germen_maiz",
+      "name": "Germen de maíz",
+      "type": "MI",
+      "origins": [
+        "M"
+      ],
+      "description": "Parte del grano que contiene el embrión y concentra buena parte de su aceite. Puede separarse durante la molienda y procesarse para recuperar ese aceite.",
+      "sourceIds": [
+        "M01",
+        "M06"
+      ],
+      "geography": "AR",
+      "notes": "La ruta dibujada es húmeda; también hay germen de molienda seca."
+    },
+    {
+      "id": "aceite_maiz",
+      "name": "Aceite de maíz",
+      "type": "PE",
+      "origins": [
+        "M"
+      ],
+      "description": "Aceite vegetal obtenido principalmente del germen del maíz. Tras extraerlo y refinarlo para grado alimentario, se comercializa para cocinar y elaborar otros alimentos.",
+      "sourceIds": [
+        "M01",
+        "M07"
+      ],
+      "geography": "AR",
+      "notes": "No se obtiene directamente del almidón."
+    },
+    {
+      "id": "hidrolizado_almidon",
+      "name": "Hidrolizado de almidón",
+      "type": "MI",
+      "origins": [
+        "M"
+      ],
+      "description": "Mezcla acuosa de azúcares obtenida al romper las cadenas del almidón mediante enzimas u otros tratamientos. Su composición se ajusta al producto que se desea fabricar.",
+      "sourceIds": [
+        "M01",
+        "M02",
+        "M08"
+      ],
+      "geography": "AR-S",
+      "notes": "Para fermentación debe ser suficientemente rico en azúcares fermentables; no equivale siempre a glucosa pura."
+    },
+    {
+      "id": "jarabe_glucosa",
+      "name": "Jarabe de glucosa",
+      "type": "PE",
+      "origins": [
+        "M"
+      ],
+      "description": "Ingrediente dulce y viscoso fabricado al hidrolizar almidón, depurar la solución y concentrarla. Contiene glucosa y otros sacáridos en proporciones que dependen del proceso.",
+      "sourceIds": [
+        "M02",
+        "M06",
+        "M08"
+      ],
+      "geography": "AR",
+      "notes": "No es necesariamente jarabe de alta fructosa ni dextrosa pura."
+    },
+    {
+      "id": "fermentacion",
+      "name": "Fermentación alcohólica",
+      "type": "PR",
+      "origins": [
+        "M"
+      ],
+      "description": "Las levaduras transforman azúcares fermentables en etanol y dióxido de carbono. El líquido resultante se procesa después para recuperar y concentrar el alcohol producido.",
+      "sourceIds": [
+        "M01",
+        "M03"
+      ],
+      "geography": "AR-S",
+      "notes": "Incluye acondicionamiento del medio; destilación se explica en la salida."
+    },
+    {
+      "id": "bioetanol",
+      "name": "Bioetanol de maíz",
+      "type": "PE",
+      "origins": [
+        "M"
+      ],
+      "description": "Alcohol combustible obtenido al fermentar azúcares del maíz y recuperar el etanol por destilación y deshidratación. Puede incorporarse a la formulación de naftas.",
+      "sourceIds": [
+        "M03",
+        "M09",
+        "X02"
+      ],
+      "geography": "AR",
+      "notes": "Grado combustible; no es una bebida ni alcohol farmacéutico por defecto."
+    },
+    {
+      "id": "molienda_seca",
+      "name": "Molienda seca de maíz",
+      "type": "PR",
+      "origins": [
+        "M"
+      ],
+      "description": "El grano limpio se acondiciona, tritura y clasifica por tamaños sin recurrir a la separación acuosa del almidón. Se obtienen distintas fracciones para alimentos.",
+      "sourceIds": [
+        "M04",
+        "M05",
+        "M07"
+      ],
+      "geography": "AR",
+      "notes": "Puede incluir desgerminado; no es el mismo proceso que molienda seca para etanol."
+    },
+    {
+      "id": "semola_maiz",
+      "name": "Sémola de maíz",
+      "type": "PE",
+      "origins": [
+        "M"
+      ],
+      "description": "Fracción granulada del endospermo obtenida al moler y clasificar el maíz. Es una materia prima para preparaciones como la polenta y distintos alimentos procesados.",
+      "sourceIds": [
+        "M04",
+        "M05",
+        "M07"
+      ],
+      "geography": "AR",
+      "notes": "Sémola cruda; polenta instantánea requiere precocción."
+    },
+    {
+      "id": "harina_maiz",
+      "name": "Harina de maíz",
+      "type": "PE",
+      "origins": [
+        "M"
+      ],
+      "description": "Producto de molienda de partículas finas del grano. Puede utilizarse en preparaciones alimenticias, con características que varían según la variedad y los tratamientos aplicados.",
+      "sourceIds": [
+        "M04",
+        "M05",
+        "M07"
+      ],
+      "geography": "AR",
+      "notes": "No es fécula ni harina necesariamente nixtamalizada o precocida."
+    },
+    {
+      "id": "madera",
+      "name": "Madera",
+      "type": "MP",
+      "origins": [
+        "W"
+      ],
+      "description": "Material de origen vegetal compuesto principalmente por celulosa, hemicelulosas y lignina. Los troncos pueden transformarse en piezas sólidas, tableros, fibras para papel y combustibles.",
+      "sourceIds": [
+        "W01",
+        "W03",
+        "W08"
+      ],
+      "geography": "AR",
+      "notes": "Madera de aprovechamiento forestal; no presupone procedencia certificada."
+    },
+    {
+      "id": "aserrado",
+      "name": "Aserrado",
+      "type": "PR",
+      "origins": [
+        "W"
+      ],
+      "description": "Los troncos se cortan con sierras para obtener tablas y otras piezas. La clasificación y el dimensionado generan también residuos aprovechables, como recortes y aserrín.",
+      "sourceIds": [
+        "W01",
+        "W02",
+        "W08"
+      ],
+      "geography": "AR",
+      "notes": "El secado se explica en madera aserrada; residuos son coproductos."
+    },
+    {
+      "id": "madera_aserrada",
+      "name": "Madera aserrada",
+      "type": "MI",
+      "origins": [
+        "W"
+      ],
+      "description": "Piezas de madera obtenidas al cortar troncos en dimensiones aprovechables. Pueden secarse, clasificarse y mecanizarse para fabricar muebles, componentes constructivos y otros objetos.",
+      "sourceIds": [
+        "W01",
+        "W03",
+        "W08"
+      ],
+      "geography": "AR",
+      "notes": "Secado adecuado al uso; no toda pieza sirve para muebles."
+    },
+    {
+      "id": "muebles",
+      "name": "Muebles de madera",
+      "type": "PE",
+      "origins": [
+        "W"
+      ],
+      "description": "Objetos como mesas o estantes fabricados al cortar, mecanizar y unir piezas de madera o tableros apropiados. Pueden recibir herrajes, adhesivos y acabados protectores.",
+      "sourceIds": [
+        "W07",
+        "W08",
+        "W01"
+      ],
+      "geography": "AR",
+      "notes": "Dos rutas alternativas según diseño; no exige ambas materias a la vez."
+    },
+    {
+      "id": "residuos_madera",
+      "name": "Residuos de aserradero",
+      "type": "MI",
+      "origins": [
+        "W"
+      ],
+      "description": "Aserrín, virutas y recortes generados al procesar madera. Cuando se clasifican y acondicionan adecuadamente pueden aprovecharse en tableros, astillas o combustibles sólidos compactados.",
+      "sourceIds": [
+        "W02",
+        "W03"
+      ],
+      "geography": "I",
+      "notes": "Seleccionar residuos limpios; no todos aptos para pulpa o combustible."
+    },
+    {
+      "id": "astillas_madera",
+      "name": "Astillas de madera",
+      "type": "MI",
+      "origins": [
+        "W"
+      ],
+      "description": "Pequeños fragmentos producidos al triturar troncos o recortes adecuados. Su tamaño y limpieza se controlan según su destino, como la fabricación de pasta celulósica.",
+      "sourceIds": [
+        "W02",
+        "W03",
+        "W04"
+      ],
+      "geography": "I",
+      "notes": "No equiparar aserrín fino, corteza ni madera tratada con astillas para pasta."
+    },
+    {
+      "id": "tablero_particulas",
+      "name": "Tablero de partículas",
+      "type": "PE",
+      "origins": [
+        "W"
+      ],
+      "description": "Panel fabricado al combinar partículas de madera con un ligante y prensarlas con calor. Se utiliza en muebles y otras aplicaciones según sus características.",
+      "sourceIds": [
+        "W01",
+        "W07"
+      ],
+      "geography": "AR",
+      "notes": "Requiere resina/ligante externo; no equivale a MDF o contrachapado."
+    },
+    {
+      "id": "pasta_celulosa",
+      "name": "Pasta celulósica de madera",
+      "type": "MI",
+      "origins": [
+        "W"
+      ],
+      "description": "Masa de fibras obtenida al separar componentes de la madera mediante procesos mecánicos o químicos. Puede lavarse, depurarse y acondicionarse según el papel que se fabricará.",
+      "sourceIds": [
+        "W04",
+        "W09",
+        "W07"
+      ],
+      "geography": "AR-S",
+      "notes": "Para los productos escogidos se selecciona pasta química o mezcla adecuada; blanqueo según grado."
+    },
+    {
+      "id": "papel_impresion",
+      "name": "Papel de impresión",
+      "type": "PE",
+      "origins": [
+        "W"
+      ],
+      "description": "Lámina de fibras celulósicas formada sobre una malla, prensada y secada. Puede recibir tratamientos superficiales para mejorar su comportamiento al escribir o imprimir sobre ella.",
+      "sourceIds": [
+        "W04",
+        "W07"
+      ],
+      "geography": "AR-S",
+      "notes": "Pasta y aditivos de grado apropiado; no se deriva del cartón."
+    },
+    {
+      "id": "papel_carton_envases",
+      "name": "Papel y cartulina para envases",
+      "type": "MI",
+      "origins": [
+        "W"
+      ],
+      "description": "Materiales celulósicos fabricados con fibras acondicionadas para obtener hojas resistentes o estructuras de varias capas. Distintos grados sirven para cartón corrugado o envases recubiertos.",
+      "sourceIds": [
+        "W04",
+        "W05",
+        "W06"
+      ],
+      "geography": "AR-S",
+      "notes": "Familia funcional: papeles liner/fluting y cartulina para vasos son grados diferentes, no intercambiables."
+    },
+    {
+      "id": "cajas_carton",
+      "name": "Cajas de cartón corrugado",
+      "type": "PE",
+      "origins": [
+        "W",
+        "M"
+      ],
+      "description": "Embalajes fabricados al cortar, plegar y unir láminas de cartón corrugado. Su estructura de capas planas y onduladas protege productos durante transporte y almacenamiento.",
+      "sourceIds": [
+        "W05",
+        "M06"
+      ],
+      "geography": "AR",
+      "notes": "Origen maíz heredado del adhesivo seleccionado; no todas usan exclusivamente almidón de maíz."
+    },
+    {
+      "id": "papel_higienico",
+      "name": "Papel higiénico",
+      "type": "PE",
+      "origins": [
+        "W"
+      ],
+      "description": "Producto de papel suave y absorbente obtenido al formar hojas delgadas de pasta celulósica adecuada, secarlas y convertir las bobinas en rollos perforados.",
+      "sourceIds": [
+        "W04",
+        "W11"
+      ],
+      "geography": "I",
+      "notes": "También se fabrica con fibras recicladas; aquí ruta de pasta virgen adecuada."
+    },
+    {
+      "id": "pellets_madera",
+      "name": "Pellets de madera",
+      "type": "PE",
+      "origins": [
+        "W"
+      ],
+      "description": "Pequeños cilindros de biomasa obtenidos al secar, triturar y compactar residuos de madera adecuados. Se comercializan como combustible sólido para equipos diseñados para utilizarlos.",
+      "sourceIds": [
+        "W02",
+        "W03",
+        "W08"
+      ],
+      "geography": "AR",
+      "notes": "No confundir con pellets de plástico ni de harina proteica."
+    },
+    {
+      "id": "algodon",
+      "name": "Algodón",
+      "type": "MP",
+      "origins": [
+        "A"
+      ],
+      "description": "Cultivo que produce fibras celulósicas alrededor de sus semillas. El algodón cosechado puede separarse en fibra para textiles y semilla con aplicaciones oleaginosas e industriales.",
+      "sourceIds": [
+        "A01",
+        "A02",
+        "A09"
+      ],
+      "geography": "AR",
+      "notes": "Algodón bruto con semilla, antes de desmote."
+    },
+    {
+      "id": "desmotado",
+      "name": "Desmotado",
+      "type": "PR",
+      "origins": [
+        "A"
+      ],
+      "description": "El algodón cosechado pasa por equipos que retiran impurezas y separan mecánicamente las fibras de las semillas. La fibra limpia se acondiciona en fardos.",
+      "sourceIds": [
+        "A01",
+        "A11"
+      ],
+      "geography": "AR",
+      "notes": "Separación física; no es hilatura."
+    },
+    {
+      "id": "fibra_algodon",
+      "name": "Fibra de algodón",
+      "type": "MI",
+      "origins": [
+        "A"
+      ],
+      "description": "Fibra natural compuesta principalmente por celulosa, separada de las semillas mediante desmotado. Puede hilarse para fabricar tejidos o acondicionarse para producir materiales absorbentes.",
+      "sourceIds": [
+        "A01",
+        "A03",
+        "A06"
+      ],
+      "geography": "AR",
+      "notes": "Fibra desmotada no equivale a algodón absorbente purificado."
+    },
+    {
+      "id": "hilatura_algodon",
+      "name": "Hilatura de algodón",
+      "type": "PR",
+      "origins": [
+        "A"
+      ],
+      "description": "Las fibras se abren, limpian, cardan y estiran para ordenarlas. Mediante torsión u otras técnicas se forman hilos continuos de grosor y resistencia controlados.",
+      "sourceIds": [
+        "A03",
+        "A02"
+      ],
+      "geography": "AR",
+      "notes": "Peinado opcional según calidad; hilatura de algodón puro seleccionada."
+    },
+    {
+      "id": "hilo_algodon",
+      "name": "Hilo de algodón",
+      "type": "MI",
+      "origins": [
+        "A"
+      ],
+      "description": "Conjunto continuo de fibras de algodón unidas mediante hilatura. Se utiliza en máquinas de tejer para fabricar telas, con características que dependen del título y acabado.",
+      "sourceIds": [
+        "A03",
+        "A04"
+      ],
+      "geography": "AR",
+      "notes": "No equivale a tela ni a hilo mixto."
+    },
+    {
+      "id": "tejido_algodon",
+      "name": "Tejido de algodón",
+      "type": "MI",
+      "origins": [
+        "A"
+      ],
+      "description": "Tela obtenida al entrecruzar hilos de algodón en telares o formar mallas mediante tejido de punto. Puede teñirse y acabarse antes de la confección.",
+      "sourceIds": [
+        "A04",
+        "A05",
+        "A02"
+      ],
+      "geography": "AR",
+      "notes": "Se selecciona tejido de fibra de algodón, no mezcla con poliéster."
+    },
+    {
+      "id": "prendas_algodon",
+      "name": "Prendas de algodón",
+      "type": "PE",
+      "origins": [
+        "A"
+      ],
+      "description": "Ropa confeccionada al cortar y coser tejidos de algodón previamente acondicionados. Se emplea en remeras, camisas y otras prendas por sus características de tacto y absorción.",
+      "sourceIds": [
+        "A02",
+        "A05"
+      ],
+      "geography": "AR",
+      "notes": "Otros componentes como hilo de costura y botones pueden tener distinto origen."
+    },
+    {
+      "id": "algodon_absorbente",
+      "name": "Algodón absorbente",
+      "type": "PE",
+      "origins": [
+        "A"
+      ],
+      "description": "Fibra de algodón purificada mediante tratamientos que eliminan ceras e impurezas y mejoran su capacidad de absorber agua. Se presenta en formatos para higiene y cuidado.",
+      "sourceIds": [
+        "A06"
+      ],
+      "geography": "I",
+      "notes": "No implica esterilidad ni uso clínico sin controles específicos."
+    },
+    {
+      "id": "semilla_algodon",
+      "name": "Semilla de algodón",
+      "type": "MI",
+      "origins": [
+        "A"
+      ],
+      "description": "Semilla separada durante el desmotado, que contiene aceite y proteínas. Puede acondicionarse para distintos destinos, entre ellos la extracción industrial de aceite de algodón.",
+      "sourceIds": [
+        "A01",
+        "A07",
+        "A09"
+      ],
+      "geography": "AR",
+      "notes": "No recomendar consumo crudo; contiene gosipol."
+    },
+    {
+      "id": "aceite_algodon",
+      "name": "Aceite refinado de algodón",
+      "type": "PE",
+      "origins": [
+        "A"
+      ],
+      "description": "Aceite extraído de las semillas de algodón mediante preparación y separación de la fracción grasa. El refinado adecuado permite controlar impurezas y compuestos como el gosipol.",
+      "sourceIds": [
+        "A07",
+        "A08",
+        "A09"
+      ],
+      "geography": "AR-S",
+      "notes": "Evidencia local de aceite; no se confirma grado alimentario de cada planta."
+    },
+    {
+      "id": "nafta_automotriz",
+      "name": "Nafta con bioetanol",
+      "type": "PE",
+      "origins": [
+        "P",
+        "M"
+      ],
+      "description": "Combustible para motores nafteros formulado mezclando componentes petroleros y bioetanol de grado combustible. La mezcla debe satisfacer requisitos de calidad, volatilidad y compatibilidad aplicables.",
+      "sourceIds": [
+        "X01",
+        "X02",
+        "M09"
+      ],
+      "geography": "AR",
+      "notes": "Ruta elegida con mezcla directa y bioetanol de maíz; otras rutas y orígenes existen."
+    },
+    {
+      "id": "gasoil",
+      "name": "Gasoil con biodiésel",
+      "type": "PE",
+      "origins": [
+        "P",
+        "S"
+      ],
+      "description": "Combustible para motores diésel formulado con gasoil fósil y biodiésel que cumplen especificaciones. Sus proporciones se determinan según el destino y las normas correspondientes.",
+      "sourceIds": [
+        "X01",
+        "X02",
+        "S10"
+      ],
+      "geography": "AR",
+      "notes": "No se fija porcentaje de corte; ruta seleccionada con biodiésel de soja."
+    },
+    {
+      "id": "vasos_cartulina_pe",
+      "name": "Vasos de cartulina recubierta",
+      "type": "PE",
+      "origins": [
+        "P",
+        "W"
+      ],
+      "description": "Vasos formados con cartulina a la que se aplica una capa de polietileno. El recubrimiento limita el paso de líquidos y facilita el sellado.",
+      "sourceIds": [
+        "W06",
+        "W10"
+      ],
+      "geography": "I",
+      "notes": "Ejemplo de dos materiales; pueden existir adhesivos, tintas y recubrimientos alternativos."
+    },
+    {
+      "id": "tejido_mixto",
+      "name": "Tejido de algodón y poliéster",
+      "type": "MI",
+      "origins": [
+        "P",
+        "A"
+      ],
+      "description": "Tela fabricada combinando fibras cortas de algodón y poliéster durante la hilatura y tejiendo el hilo resultante. También existen tejidos que combinan hilos separados.",
+      "sourceIds": [
+        "A10",
+        "A03",
+        "A04"
+      ],
+      "geography": "I",
+      "notes": "Se selecciona mezcla íntima; ambas fibras requeridas en esta ruta."
+    },
+    {
+      "id": "prendas_mixtas",
+      "name": "Prendas de algodón y poliéster",
+      "type": "PE",
+      "origins": [
+        "P",
+        "A"
+      ],
+      "description": "Ropa confeccionada con tejidos que combinan algodón y poliéster. La mezcla permite ajustar características como tacto, resistencia, absorción y facilidad de secado de la prenda.",
+      "sourceIds": [
+        "A10",
+        "A02"
+      ],
+      "geography": "I",
+      "notes": "Composición y proporciones dependen del diseño; no se promete rendimiento universal."
+    },
+    {
+      "id": "alimento_balanceado",
+      "name": "Alimento balanceado para aves",
+      "type": "PE",
+      "origins": [
+        "S",
+        "M"
+      ],
+      "description": "Ración formulada con ingredientes como maíz para aportar energía y harina de soja para aportar proteínas. Requiere otros nutrientes y ajustes según las necesidades del animal.",
+      "sourceIds": [
+        "S11"
+      ],
+      "geography": "I",
+      "notes": "Ejemplo de ración; no fórmula de alimentación ni proporciones prescritas."
+    },
+    {
+      "id": "carton_corrugado",
+      "name": "Cartón corrugado",
+      "type": "MI",
+      "origins": [
+        "W",
+        "M"
+      ],
+      "description": "Material de embalaje formado por papel ondulado entre capas planas. Un adhesivo, frecuentemente preparado con almidón, une las capas y aporta estabilidad a la estructura.",
+      "sourceIds": [
+        "W05",
+        "M06"
+      ],
+      "geography": "AR",
+      "notes": "Ruta de adhesivo de almidón de maíz; papeles liner y fluting adecuados."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_001",
+      "source": "petroleo",
+      "target": "refinacion",
+      "relationType": "entrada_proceso",
+      "groupId": null,
+      "explanation": "El crudo acondicionado alimenta destilación y operaciones de conversión y tratamiento de refinería.",
+      "requirements": "Energía, agua de proceso y, según operación, hidrógeno y catalizadores.",
+      "sourceIds": [
+        "P01",
+        "P12",
+        "P13"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_002",
+      "source": "refinacion",
+      "target": "nafta_base",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se combinan corrientes de destilación y conversión, ajustadas mediante tratamiento y formulación de una base fósil.",
+      "requirements": "Otras corrientes de refinería y aditivos según especificación.",
+      "sourceIds": [
+        "P01",
+        "X02"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_003",
+      "source": "refinacion",
+      "target": "gasoil_fosil",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se recuperan destilados medios y corrientes de conversión, se tratan y se formula la base fósil.",
+      "requirements": "Hidrógeno y catalizadores según tratamiento; otras corrientes compatibles.",
+      "sourceIds": [
+        "P01",
+        "P02"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_004",
+      "source": "refinacion",
+      "target": "asfalto",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se seleccionan y acondicionan residuos pesados apropiados, por ejemplo de destilación al vacío.",
+      "requirements": "Crudo y fracción adecuados; acondicionamiento según grado.",
+      "sourceIds": [
+        "P01",
+        "P02"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_005",
+      "source": "refinacion",
+      "target": "nafta_petroquimica",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se recuperan cortes livianos; la composición del corte determina su destino petroquímico.",
+      "requirements": "Separación y tratamiento según uso.",
+      "sourceIds": [
+        "P01",
+        "P14"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_006",
+      "source": "nafta_petroquimica",
+      "target": "craqueo_vapor",
+      "relationType": "entrada_proceso",
+      "groupId": null,
+      "explanation": "Una nafta apropiada se vaporiza y alimenta el craqueador; es una ruta distinta de la destinada a aromáticos.",
+      "requirements": "Vapor, energía y equipos de enfriamiento/separación.",
+      "sourceIds": [
+        "P03"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_007",
+      "source": "craqueo_vapor",
+      "target": "etileno",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "La ruptura térmica de hidrocarburos y el fraccionamiento posterior permiten recuperar etileno.",
+      "requirements": "Purificación y separación de otras olefinas.",
+      "sourceIds": [
+        "P03"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_008",
+      "source": "craqueo_vapor",
+      "target": "propileno",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "El propileno se recupera de la mezcla de productos del craqueo; su rendimiento depende de la alimentación.",
+      "requirements": "Separación y purificación.",
+      "sourceIds": [
+        "P03"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_009",
+      "source": "etileno",
+      "target": "polietileno",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "La polimerización une moléculas de etileno para formar cadenas de PE; condiciones y comonómeros definen el grado.",
+      "requirements": "Iniciadores o catalizadores según tecnología; posibles comonómeros y aditivos.",
+      "sourceIds": [
+        "P04",
+        "P15"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_010",
+      "source": "propileno",
+      "target": "polipropileno",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "La polimerización catalítica de propileno genera PP, posteriormente acondicionado para su transformación.",
+      "requirements": "Catalizadores; posibles comonómeros y aditivos.",
+      "sourceIds": [
+        "P04",
+        "P15"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_011",
+      "source": "polietileno",
+      "target": "bolsas_pe",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "Se extruye película con resina adecuada, se corta y se sella para formar bolsas.",
+      "requirements": "Aditivos opcionales, grado para película y equipos de conversión.",
+      "sourceIds": [
+        "P04",
+        "P15"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_012",
+      "source": "polipropileno",
+      "target": "recipientes_pp",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "Se funde PP y se moldea, por ejemplo mediante inyección, para obtener recipientes.",
+      "requirements": "Grado apto, aditivos y moldes; requisitos alimentarios si corresponde.",
+      "sourceIds": [
+        "P05",
+        "P15"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_013",
+      "source": "etileno",
+      "target": "etilenglicol",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "La oxidación catalítica produce óxido de etileno; su hidratación seguida de separación permite obtener monoetilenglicol.",
+      "requirements": "Oxígeno, agua, catalizador de oxidación, purificación.",
+      "sourceIds": [
+        "P06"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_014",
+      "source": "nafta_petroquimica",
+      "target": "paraxileno",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Un corte apto se hidrotrata y reforma catalíticamente; de los aromáticos se recuperan xilenos y se separa el paraxileno selectivamente.",
+      "requirements": "Hidrógeno, catalizadores, separación por adsorción o cristalización; isomerización según instalación.",
+      "sourceIds": [
+        "P01",
+        "P07"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_015",
+      "source": "paraxileno",
+      "target": "acido_tereftalico",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "La oxidación del paraxileno genera ácido tereftálico crudo, que se purifica para uso en poliéster.",
+      "requirements": "Oxígeno o aire, solvente y catalizadores; purificación.",
+      "sourceIds": [
+        "P08"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_016",
+      "source": "etilenglicol",
+      "target": "pet",
+      "relationType": "insumo_conjunto",
+      "groupId": "J01",
+      "explanation": "El MEG aporta los segmentos glicólicos del PET en la esterificación y policondensación con PTA.",
+      "requirements": "@acido_tereftalico; catalizador y condiciones de reacción y purificación.",
+      "sourceIds": [
+        "P09",
+        "P10"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_017",
+      "source": "acido_tereftalico",
+      "target": "pet",
+      "relationType": "insumo_conjunto",
+      "groupId": "J01",
+      "explanation": "El PTA aporta los segmentos aromáticos de la cadena de PET; no se polimeriza solo para obtener el PET de esta ruta.",
+      "requirements": "@etilenglicol; catalizador y condiciones de reacción y purificación.",
+      "sourceIds": [
+        "P09",
+        "P10"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_018",
+      "source": "pet",
+      "target": "botellas_pet",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se seca resina de grado botella, se inyecta una preforma y se moldea por estirado-soplado.",
+      "requirements": "Resina apropiada, molde, aire y energía; tapa/etiqueta aparte.",
+      "sourceIds": [
+        "P10",
+        "P11"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_019",
+      "source": "pet",
+      "target": "fibra_poliester",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "El PET de grado textil se funde, extruye por hileras y estira; para mezcla íntima se corta en fibras discontinuas.",
+      "requirements": "Resina de grado textil, acabados de hilatura y energía.",
+      "sourceIds": [
+        "P09",
+        "A10"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_020",
+      "source": "fibra_poliester",
+      "target": "prendas_poliester",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Las fibras se hilan o se preparan como filamentos, se convierten en tejidos y se cortan y confeccionan.",
+      "requirements": "Tintes/acabados según diseño, hilo de costura y avíos.",
+      "sourceIds": [
+        "P09",
+        "A04",
+        "A05"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_021",
+      "source": "soja",
+      "target": "extraccion_soja",
+      "relationType": "entrada_proceso",
+      "groupId": null,
+      "explanation": "Se prepara el grano mediante limpieza, descascarado cuando procede, acondicionamiento y laminado.",
+      "requirements": "Solvente como hexano en la vía elegida, energía, recuperación de solvente.",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_022",
+      "source": "extraccion_soja",
+      "target": "aceite_crudo_soja",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se separa la fracción oleosa de las láminas y se recupera el solvente para obtener aceite crudo.",
+      "requirements": "Solvente y recuperación, filtrado y controles de calidad.",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_023",
+      "source": "extraccion_soja",
+      "target": "harina_soja",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "El sólido desgrasado se desolventiza, trata térmicamente y ajusta en tamaño y humedad para uso animal.",
+      "requirements": "Energía y tratamiento térmico; control de factores antinutricionales.",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S11"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_024",
+      "source": "aceite_crudo_soja",
+      "target": "aceite_soja",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Desgomado, refinación, decoloración y desodorización eliminan componentes indeseados del aceite para grado comestible.",
+      "requirements": "Agua, auxiliares de refinación, adsorbentes y vapor según ruta.",
+      "sourceIds": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_025",
+      "source": "aceite_crudo_soja",
+      "target": "lecitina_soja",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se hidratan y separan fosfolípidos en el desgomado; las gomas se secan y acondicionan como lecitina.",
+      "requirements": "Agua, separación y secado; controles para grado alimentario.",
+      "sourceIds": [
+        "S03",
+        "S04"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_026",
+      "source": "aceite_crudo_soja",
+      "target": "transesterificacion",
+      "relationType": "entrada_proceso",
+      "groupId": null,
+      "explanation": "El aceite crudo se pretrata (desgomado, control de humedad y acidez) antes de alimentar la transesterificación.",
+      "requirements": "Alcohol, habitualmente metanol, y catalizador; pretratamiento según calidad.",
+      "sourceIds": [
+        "S01",
+        "S05"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_027",
+      "source": "transesterificacion",
+      "target": "biodiesel",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se separan los ésteres de ácidos grasos, se eliminan restos de alcohol y se purifica el combustible.",
+      "requirements": "Alcohol/catalizador en el proceso y purificación hasta especificación.",
+      "sourceIds": [
+        "S05",
+        "S10",
+        "X02"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_028",
+      "source": "transesterificacion",
+      "target": "glicerina",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se separa la fase rica en glicerol que se genera al transformar los triglicéridos; se recupera y acondiciona.",
+      "requirements": "Remoción de metanol, sales y otras impurezas según calidad requerida.",
+      "sourceIds": [
+        "S05",
+        "S06"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_029",
+      "source": "glicerina",
+      "target": "crema_humectante",
+      "relationType": "aporte_insumo",
+      "groupId": null,
+      "explanation": "Glicerina de grado cosmético se incorpora a una formulación como humectante.",
+      "requirements": "Agua, fase oleosa, emulsificante y conservantes según formulación; purificación previa.",
+      "sourceIds": [
+        "S06",
+        "S07"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_030",
+      "source": "soja",
+      "target": "extracto_soja",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se hidratan y muelen granos con agua; la mezcla se filtra o separa y se calienta para obtener una base proteica.",
+      "requirements": "Agua potable, calor y control microbiológico.",
+      "sourceIds": [
+        "S08",
+        "S09"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_031",
+      "source": "extracto_soja",
+      "target": "tofu",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se coagulan proteínas del extracto caliente y se escurre/prensa el gel según textura; se acondiciona para venta.",
+      "requirements": "Coagulante alimentario, agua y controles de conservación.",
+      "sourceIds": [
+        "S09"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_032",
+      "source": "extracto_soja",
+      "target": "bebida_soja",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se ajusta y homogeneiza el extracto, se aplica tratamiento térmico y se envasa.",
+      "requirements": "Agua, posibles saborizantes o fortificantes; envase y conservación según proceso.",
+      "sourceIds": [
+        "S08"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_033",
+      "source": "maiz",
+      "target": "molienda_humeda",
+      "relationType": "entrada_proceso",
+      "groupId": null,
+      "explanation": "Se limpia y remoja el grano para facilitar la disgregación y separación de componentes.",
+      "requirements": "Agua y agentes de remojo según proceso, energía.",
+      "sourceIds": [
+        "M01",
+        "M02",
+        "M06"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_034",
+      "source": "molienda_humeda",
+      "target": "almidon_maiz",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se separan germen, fibra y proteínas mediante molienda, tamices y separación física; se obtiene suspensión de almidón.",
+      "requirements": "Agua y separación; secado si se comercializa como polvo.",
+      "sourceIds": [
+        "M01",
+        "M02",
+        "M06"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_035",
+      "source": "molienda_humeda",
+      "target": "germen_maiz",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se recupera la fracción germinal por separación de componentes del grano remojado.",
+      "requirements": "Agua, equipos de separación y acondicionamiento.",
+      "sourceIds": [
+        "M01",
+        "M06"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_036",
+      "source": "germen_maiz",
+      "target": "aceite_maiz",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se acondiciona el germen, se extrae su aceite y se refina para uso alimentario.",
+      "requirements": "Prensado/solvente según tecnología, auxiliares de refinado y energía.",
+      "sourceIds": [
+        "M01",
+        "M07"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_037",
+      "source": "almidon_maiz",
+      "target": "hidrolizado_almidon",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "La licuefacción y sacarificación rompen enlaces del almidón y forman azúcares en solución; el grado se ajusta al destino.",
+      "requirements": "Agua, enzimas como amilasas/glucoamilasa o vía ácida según proceso.",
+      "sourceIds": [
+        "M01",
+        "M02",
+        "M08"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_038",
+      "source": "hidrolizado_almidon",
+      "target": "jarabe_glucosa",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "Un hidrolizado de perfil adecuado se filtra, purifica y concentra para obtener jarabe comercial.",
+      "requirements": "Filtración, tratamiento y evaporación; grado alimentario.",
+      "sourceIds": [
+        "M02",
+        "M06",
+        "M08"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_039",
+      "source": "hidrolizado_almidon",
+      "target": "fermentacion",
+      "relationType": "entrada_proceso",
+      "groupId": null,
+      "explanation": "El hidrolizado rico en azúcares fermentables se acondiciona e inocula para producir alcohol; no requiere jarabe comercial.",
+      "requirements": "Levadura, nutrientes, agua y control de condiciones.",
+      "sourceIds": [
+        "M01",
+        "M03"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_040",
+      "source": "fermentacion",
+      "target": "bioetanol",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se destila la corriente fermentada y se deshidrata el alcohol hasta grado combustible.",
+      "requirements": "Energía, equipos de destilación/deshidratación, especificaciones y eventual desnaturalización.",
+      "sourceIds": [
+        "M03",
+        "M09",
+        "X02"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_041",
+      "source": "maiz",
+      "target": "molienda_seca",
+      "relationType": "entrada_proceso",
+      "groupId": null,
+      "explanation": "Se limpia, acondiciona y muele el grano para clasificar fracciones alimentarias por granulometría.",
+      "requirements": "Equipos de molienda y clasificación; agua de acondicionamiento si corresponde.",
+      "sourceIds": [
+        "M04",
+        "M05",
+        "M07"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_042",
+      "source": "molienda_seca",
+      "target": "semola_maiz",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se recuperan fracciones granulares del endospermo mediante clasificación de tamaños.",
+      "requirements": "Tamices, separación y acondicionamiento.",
+      "sourceIds": [
+        "M04",
+        "M05",
+        "M07"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_043",
+      "source": "molienda_seca",
+      "target": "harina_maiz",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se seleccionan fracciones finas de molienda o se reduce su tamaño adicionalmente.",
+      "requirements": "Molienda fina y tamizado; tratamientos especiales si corresponden.",
+      "sourceIds": [
+        "M04",
+        "M05",
+        "M07"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_044",
+      "source": "madera",
+      "target": "aserrado",
+      "relationType": "entrada_proceso",
+      "groupId": null,
+      "explanation": "Se descortezan cuando procede y dimensionan troncos adecuados para alimentarlos a equipos de corte.",
+      "requirements": "Equipos de corte, energía y acondicionamiento.",
+      "sourceIds": [
+        "W01",
+        "W08"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_045",
+      "source": "aserrado",
+      "target": "madera_aserrada",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "El corte genera piezas dimensionadas que se clasifican y pueden secarse según el uso final.",
+      "requirements": "Energía y secado natural o en cámara.",
+      "sourceIds": [
+        "W01",
+        "W03",
+        "W08"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_046",
+      "source": "aserrado",
+      "target": "residuos_madera",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Recortes, virutas y aserrín se generan junto con las piezas principales y pueden segregarse para valorización.",
+      "requirements": "Selección por tamaño, humedad y ausencia de contaminantes.",
+      "sourceIds": [
+        "W02",
+        "W03"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_047",
+      "source": "madera_aserrada",
+      "target": "muebles",
+      "relationType": "ruta_alternativa",
+      "groupId": "A01",
+      "explanation": "Ruta de muebles de madera maciza mediante mecanizado, ensamblaje y acabado.",
+      "requirements": "Uniones, adhesivos/herrajes y acabados según diseño; no requiere tablero.",
+      "sourceIds": [
+        "W01",
+        "W07",
+        "W08"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_048",
+      "source": "madera",
+      "target": "astillas_madera",
+      "relationType": "ruta_alternativa",
+      "groupId": "A02",
+      "explanation": "Troncos o madera para pulpa se descortezan y astillan directamente.",
+      "requirements": "Astilladora, clasificación y madera apta.",
+      "sourceIds": [
+        "W03",
+        "W04"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_049",
+      "source": "residuos_madera",
+      "target": "astillas_madera",
+      "relationType": "ruta_alternativa",
+      "groupId": "A02",
+      "explanation": "Recortes gruesos limpios pueden triturarse y clasificarse como astillas de grado adecuado.",
+      "requirements": "No se usa indistintamente todo aserrín ni corteza; clasificación.",
+      "sourceIds": [
+        "W02",
+        "W03"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_050",
+      "source": "residuos_madera",
+      "target": "tablero_particulas",
+      "relationType": "aporte_insumo",
+      "groupId": null,
+      "explanation": "Se seleccionan partículas de madera, secan, mezclan con ligante y prensan en caliente para formar paneles.",
+      "requirements": "Resina o ligante adecuado, posibles aditivos, calor y presión.",
+      "sourceIds": [
+        "W01",
+        "W02",
+        "W07"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_051",
+      "source": "tablero_particulas",
+      "target": "muebles",
+      "relationType": "ruta_alternativa",
+      "groupId": "A01",
+      "explanation": "Ruta de muebles de tableros mediante corte, canteado, ensamblaje y acabado.",
+      "requirements": "Herrajes, adhesivos, cantos o recubrimientos según diseño; no requiere madera maciza.",
+      "sourceIds": [
+        "W01",
+        "W07",
+        "W08"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_052",
+      "source": "astillas_madera",
+      "target": "pasta_celulosa",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se seleccionan astillas y se liberan fibras mediante pulpeo; la ruta química elimina parte de la lignina y acondiciona la pasta.",
+      "requirements": "Agua, energía, reactivos de cocción y posible blanqueo; según grado.",
+      "sourceIds": [
+        "W04",
+        "W09",
+        "W07"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_053",
+      "source": "pasta_celulosa",
+      "target": "papel_impresion",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "La pasta adecuada se prepara, forma en malla, prensa, seca y eventualmente estuca o calandra.",
+      "requirements": "Agua, cargas/encolantes y posibles otras fibras según grado.",
+      "sourceIds": [
+        "W04",
+        "W07"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_054",
+      "source": "pasta_celulosa",
+      "target": "papel_carton_envases",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se forman papeles liner/fluting o cartulinas de grados apropiados en máquinas papeleras; se secan y acondicionan.",
+      "requirements": "Agua, aditivos y posibles fibras recicladas según producto.",
+      "sourceIds": [
+        "W04",
+        "W05",
+        "W06"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_055",
+      "source": "pasta_celulosa",
+      "target": "papel_higienico",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se prepara pasta de grado tissue, forma y seca una hoja delgada, convierte bobinas por enrollado y perforación.",
+      "requirements": "Agua, energía, aditivos según grado y posible tubo de cartón.",
+      "sourceIds": [
+        "W04",
+        "W11"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_056",
+      "source": "residuos_madera",
+      "target": "pellets_madera",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "Se selecciona biomasa apta, tritura, seca, compacta y enfría para producir combustible densificado.",
+      "requirements": "Energía y acondicionamiento de humedad; excluye madera contaminada.",
+      "sourceIds": [
+        "W02",
+        "W03",
+        "W08"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_057",
+      "source": "algodon",
+      "target": "desmotado",
+      "relationType": "entrada_proceso",
+      "groupId": null,
+      "explanation": "El algodón en bruto se limpia y alimenta a equipos que separan mecánicamente fibra y semilla.",
+      "requirements": "Equipos, energía y control de humedad.",
+      "sourceIds": [
+        "A01",
+        "A11"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_058",
+      "source": "desmotado",
+      "target": "fibra_algodon",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "La fibra separada se limpia y prensa en fardos para transporte y procesamiento textil.",
+      "requirements": "Limpieza, clasificación y embalaje.",
+      "sourceIds": [
+        "A01",
+        "A02",
+        "A11"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_059",
+      "source": "desmotado",
+      "target": "semilla_algodon",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se recuperan semillas o granos al separar la fibra; su destino industrial depende de la calidad y finalidad.",
+      "requirements": "Limpieza y acondicionamiento.",
+      "sourceIds": [
+        "A01",
+        "A09"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_060",
+      "source": "fibra_algodon",
+      "target": "hilatura_algodon",
+      "relationType": "entrada_proceso",
+      "groupId": null,
+      "explanation": "Los fardos se abren y mezclan por calidad, limpian, cardan y preparan para hilar.",
+      "requirements": "Equipos de apertura, cardado, estirado e hilatura; energía.",
+      "sourceIds": [
+        "A03",
+        "A02"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_061",
+      "source": "hilatura_algodon",
+      "target": "hilo_algodon",
+      "relationType": "salida_proceso",
+      "groupId": null,
+      "explanation": "Se estiran y unen fibras mediante torsión u otro sistema de hilatura para formar hilo de título definido.",
+      "requirements": "Bobinado, acondicionamiento y controles de calidad.",
+      "sourceIds": [
+        "A03"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_062",
+      "source": "hilo_algodon",
+      "target": "tejido_algodon",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "Los hilos se entrelazan en telar o mediante mallas de punto; se realizan acabados adecuados.",
+      "requirements": "Otros hilos de algodón para urdimbre/trama, posibles encolantes, tintes y acabados.",
+      "sourceIds": [
+        "A04",
+        "A05",
+        "A02"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_063",
+      "source": "tejido_algodon",
+      "target": "prendas_algodon",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "Se diseña, corta y cose la tela para obtener prendas, tras acabados apropiados.",
+      "requirements": "Hilo de costura, cierres y otros avíos según diseño.",
+      "sourceIds": [
+        "A02",
+        "A05"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_064",
+      "source": "fibra_algodon",
+      "target": "algodon_absorbente",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se eliminan ceras e impurezas mediante descrudado, lavado y blanqueo; se seca y acondiciona la fibra.",
+      "requirements": "Agua, agentes de lavado/blanqueo; esterilización solo si se requiere y valida.",
+      "sourceIds": [
+        "A06"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_065",
+      "source": "semilla_algodon",
+      "target": "aceite_algodon",
+      "relationType": "ruta_agrupada",
+      "groupId": null,
+      "explanation": "Se deslintan y preparan semillas, se descascaran y extrae el aceite; el refinado reduce impurezas y gosipol.",
+      "requirements": "Prensado/solvente, reactivos de refinación, controles de calidad.",
+      "sourceIds": [
+        "A07",
+        "A08",
+        "A09"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_066",
+      "source": "nafta_base",
+      "target": "nafta_automotriz",
+      "relationType": "insumo_conjunto",
+      "groupId": "J02",
+      "explanation": "La base fósil aporta la fracción hidrocarbonada del combustible de mezcla directa seleccionado.",
+      "requirements": "@bioetanol; especificaciones de mezcla, posibles aditivos.",
+      "sourceIds": [
+        "P01",
+        "X01",
+        "X02"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_067",
+      "source": "bioetanol",
+      "target": "nafta_automotriz",
+      "relationType": "insumo_conjunto",
+      "groupId": "J02",
+      "explanation": "El bioetanol combustible aporta componente oxigenado en la mezcla seleccionada.",
+      "requirements": "@nafta_base; compatibilidad, especificaciones, dosificación y controles.",
+      "sourceIds": [
+        "M09",
+        "X01",
+        "X02"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_068",
+      "source": "gasoil_fosil",
+      "target": "gasoil",
+      "relationType": "insumo_conjunto",
+      "groupId": "J03",
+      "explanation": "La base fósil aporta la fracción principal de hidrocarburos del gasoil mezclado seleccionado.",
+      "requirements": "@biodiesel; aditivos y especificaciones según destino.",
+      "sourceIds": [
+        "X01",
+        "X02"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_069",
+      "source": "biodiesel",
+      "target": "gasoil",
+      "relationType": "insumo_conjunto",
+      "groupId": "J03",
+      "explanation": "Se incorpora biodiésel conforme a especificación para formular el combustible diésel de mezcla.",
+      "requirements": "@gasoil_fosil; dosificación y controles de calidad.",
+      "sourceIds": [
+        "S05",
+        "S10",
+        "X01",
+        "X02"
+      ],
+      "geography": "AR"
+    },
+    {
+      "id": "e_070",
+      "source": "polietileno",
+      "target": "vasos_cartulina_pe",
+      "relationType": "insumo_conjunto",
+      "groupId": "J04",
+      "explanation": "El PE de grado para recubrimiento se extruye sobre cartulina; aporta barrera y capacidad de sellado.",
+      "requirements": "@papel_carton_envases; cartulina apta para vasos, calor y equipos de conformado.",
+      "sourceIds": [
+        "W06",
+        "W10"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_071",
+      "source": "papel_carton_envases",
+      "target": "vasos_cartulina_pe",
+      "relationType": "insumo_conjunto",
+      "groupId": "J04",
+      "explanation": "La cartulina de grado para vasos constituye el sustrato estructural recubierto, cortado y conformado.",
+      "requirements": "@polietileno; posibles tintas y otros materiales según diseño.",
+      "sourceIds": [
+        "W06",
+        "W10"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_072",
+      "source": "fibra_poliester",
+      "target": "tejido_mixto",
+      "relationType": "insumo_conjunto",
+      "groupId": "J05",
+      "explanation": "Fibras cortas de poliéster se mezclan íntimamente con algodón, se hilan y convierten en tejido.",
+      "requirements": "@fibra_algodon; fibra corta compatible, hilatura y acabado.",
+      "sourceIds": [
+        "A10",
+        "A03",
+        "A04"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_073",
+      "source": "fibra_algodon",
+      "target": "tejido_mixto",
+      "relationType": "insumo_conjunto",
+      "groupId": "J05",
+      "explanation": "La fibra de algodón aporta la fracción natural de la mezcla que se hila antes de tejer.",
+      "requirements": "@fibra_poliester; preparación, hilatura, tejeduría y acabado.",
+      "sourceIds": [
+        "A10",
+        "A03",
+        "A04"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_074",
+      "source": "tejido_mixto",
+      "target": "prendas_mixtas",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "El tejido mixto se corta y cose para obtener una prenda de la composición seleccionada.",
+      "requirements": "Hilo de costura, avíos y acabados según diseño.",
+      "sourceIds": [
+        "A10",
+        "A02"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_075",
+      "source": "harina_soja",
+      "target": "alimento_balanceado",
+      "relationType": "insumo_conjunto",
+      "groupId": "J06",
+      "explanation": "La harina de soja tratada aporta proteína en la ración de aves seleccionada.",
+      "requirements": "@maiz; vitaminas, minerales, aminoácidos y demás ingredientes definidos por formulador.",
+      "sourceIds": [
+        "S01",
+        "S11"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_076",
+      "source": "maiz",
+      "target": "alimento_balanceado",
+      "relationType": "insumo_conjunto",
+      "groupId": "J06",
+      "explanation": "El maíz acondicionado y molido aporta energía a una formulación con harina de soja.",
+      "requirements": "@harina_soja; otros nutrientes, formulación según especie/edad y controles.",
+      "sourceIds": [
+        "S11"
+      ],
+      "geography": "I"
+    },
+    {
+      "id": "e_077",
+      "source": "almidon_maiz",
+      "target": "carton_corrugado",
+      "relationType": "insumo_conjunto",
+      "groupId": "J07",
+      "explanation": "El almidón de maíz se formula como adhesivo para unir papeles ondulados y planos de la estructura.",
+      "requirements": "@papel_carton_envases; agua y aditivos del adhesivo, calor y equipos.",
+      "sourceIds": [
+        "W05",
+        "M06"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_078",
+      "source": "papel_carton_envases",
+      "target": "carton_corrugado",
+      "relationType": "insumo_conjunto",
+      "groupId": "J07",
+      "explanation": "Papeles liner y fluting de grados adecuados se ondulan y unen con adhesivo de almidón.",
+      "requirements": "@almidon_maiz; formulación del adhesivo y calor; papeles de grado apropiado.",
+      "sourceIds": [
+        "W05",
+        "M06"
+      ],
+      "geography": "AR-S"
+    },
+    {
+      "id": "e_079",
+      "source": "carton_corrugado",
+      "target": "cajas_carton",
+      "relationType": "transformacion",
+      "groupId": null,
+      "explanation": "Las láminas corrugadas se cortan, troquelan, pliegan y unen para formar embalajes.",
+      "requirements": "Adhesivo o grapas según diseño, impresión opcional.",
+      "sourceIds": [
+        "W05",
+        "M06"
+      ],
+      "geography": "AR-S"
+    }
+  ],
+  "groups": [
+    {
+      "id": "J01",
+      "target": "pet",
+      "inputIds": [
+        "etilenglicol",
+        "acido_tereftalico"
+      ],
+      "edgeIds": [
+        "e_016",
+        "e_017"
+      ],
+      "notes": "Esterificación y policondensación; catalizador y condiciones apropiadas. La vía DMT es alternativa fuera del grafo.",
+      "sourceIds": [
+        "P09",
+        "P10"
+      ],
+      "mode": "AND"
+    },
+    {
+      "id": "J02",
+      "target": "nafta_automotriz",
+      "inputIds": [
+        "nafta_base",
+        "bioetanol"
+      ],
+      "edgeIds": [
+        "e_066",
+        "e_067"
+      ],
+      "notes": "Mezcla directa de base petrolera y bioetanol combustible; especificaciones y aditivos según formulación.",
+      "sourceIds": [
+        "M09",
+        "P01",
+        "X01",
+        "X02"
+      ],
+      "mode": "AND"
+    },
+    {
+      "id": "J03",
+      "target": "gasoil",
+      "inputIds": [
+        "gasoil_fosil",
+        "biodiesel"
+      ],
+      "edgeIds": [
+        "e_068",
+        "e_069"
+      ],
+      "notes": "Mezcla de gasoil fósil y biodiésel; especificaciones, aditivos y dosificación.",
+      "sourceIds": [
+        "S05",
+        "S10",
+        "X01",
+        "X02"
+      ],
+      "mode": "AND"
+    },
+    {
+      "id": "J04",
+      "target": "vasos_cartulina_pe",
+      "inputIds": [
+        "polietileno",
+        "papel_carton_envases"
+      ],
+      "edgeIds": [
+        "e_070",
+        "e_071"
+      ],
+      "notes": "Extrusión del PE sobre cartulina apta y posterior conformado y sellado; posibles tintas y otros componentes.",
+      "sourceIds": [
+        "W06",
+        "W10"
+      ],
+      "mode": "AND"
+    },
+    {
+      "id": "J05",
+      "target": "tejido_mixto",
+      "inputIds": [
+        "fibra_poliester",
+        "fibra_algodon"
+      ],
+      "edgeIds": [
+        "e_072",
+        "e_073"
+      ],
+      "notes": "Mezcla de fibras cortas compatibles, hilatura, tejeduría y acabado.",
+      "sourceIds": [
+        "A03",
+        "A04",
+        "A10"
+      ],
+      "mode": "AND"
+    },
+    {
+      "id": "J06",
+      "target": "alimento_balanceado",
+      "inputIds": [
+        "harina_soja",
+        "maiz"
+      ],
+      "edgeIds": [
+        "e_075",
+        "e_076"
+      ],
+      "notes": "Formulación para especie y edad, otros nutrientes y procesamiento; no es una ración completa con solo dos insumos.",
+      "sourceIds": [
+        "S01",
+        "S11"
+      ],
+      "mode": "AND"
+    },
+    {
+      "id": "J07",
+      "target": "carton_corrugado",
+      "inputIds": [
+        "almidon_maiz",
+        "papel_carton_envases"
+      ],
+      "edgeIds": [
+        "e_077",
+        "e_078"
+      ],
+      "notes": "Papeles liner y fluting de grado adecuado, adhesivo a base de almidón, agua y calor.",
+      "sourceIds": [
+        "M06",
+        "W05"
+      ],
+      "mode": "AND"
+    },
+    {
+      "id": "A01",
+      "target": "muebles",
+      "inputIds": [
+        "madera_aserrada",
+        "tablero_particulas"
+      ],
+      "edgeIds": [
+        "e_047",
+        "e_051"
+      ],
+      "notes": "Mueble de madera maciza o de tablero de partículas; ambos pueden emplearse en diseños híbridos, no requeridos aquí.",
+      "mode": "OR"
+    },
+    {
+      "id": "A02",
+      "target": "astillas_madera",
+      "inputIds": [
+        "madera",
+        "residuos_madera"
+      ],
+      "edgeIds": [
+        "e_048",
+        "e_049"
+      ],
+      "notes": "Astillado de troncos adecuados o recuperación de recortes gruesos limpios.",
+      "mode": "OR"
+    }
+  ],
+  "sources": [
+    {
+      "id": "P01",
+      "title": "Refining crude oil – the refining process",
+      "organization": "U.S. Energy Information Administration (EIA)",
+      "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php",
+      "supports": "Destilación, conversión, tratamiento y mezcla."
+    },
+    {
+      "id": "P02",
+      "title": "Refining crude oil – inputs and outputs",
+      "organization": "EIA",
+      "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php",
+      "supports": "Crudo, naftas, destilados, asfalto y otros productos."
+    },
+    {
+      "id": "P03",
+      "title": "A Review on the Production of Light Olefins Using Steam Cracking of Hydrocarbons",
+      "organization": "Energies, 2021",
+      "url": "https://doi.org/10.3390/en14238190",
+      "supports": "Craqueo de nafta, etileno y propileno; alternativas de alimentación."
+    },
+    {
+      "id": "P04",
+      "title": "Chemical Safety Training Modules: Plastics",
+      "organization": "International Training Centre of the ILO",
+      "url": "https://training.itcilo.org/actrav_cdrom2/en/osh/kemi/ctm9.htm",
+      "supports": "Monómeros, PE, PP, aditivos, películas y bolsas."
+    },
+    {
+      "id": "P05",
+      "title": "Permeabilidad al Oxígeno en Envases para Alimentos Fabricados con Polipropileno Mediante Moldeo por Inyección",
+      "organization": "Revista científica alojada en SciELO Ecuador",
+      "url": "https://scielo.senescyt.gob.ec/scielo.php?pid=S1390-01292024000200027&script=sci_arttext",
+      "supports": "Recipientes de PP obtenidos por inyección."
+    },
+    {
+      "id": "P06",
+      "title": "A comparative study of mono ethylene glycol economic production via different techniques",
+      "organization": "Scientific Reports, 2024",
+      "url": "https://www.nature.com/articles/s41598-024-77713-y",
+      "supports": "Oxidación del etileno, hidratación del óxido de etileno, MEG."
+    },
+    {
+      "id": "P07",
+      "title": "Paraxylene: Overview",
+      "organization": "Material Insights",
+      "url": "https://www.materialinsights.org/chemicals/paraxylene/overview/",
+      "supports": "Reformado, corrientes aromáticas, separación e isomerización de xilenos."
+    },
+    {
+      "id": "P08",
+      "title": "p-Xylene Oxidation to Terephthalic Acid: New Trends",
+      "organization": "H. M. Lapa y L. M. D. R. S. Martins, Molecules, 2023",
+      "url": "https://doi.org/10.3390/molecules28041922",
+      "supports": "Oxidación y purificación del ácido tereftálico."
+    },
+    {
+      "id": "P09",
+      "title": "Poly (ethylene terephthalate) recycling for high value added textiles",
+      "organization": "Fashion and Textiles, 2014",
+      "url": "https://doi.org/10.1186/s40691-014-0001-x",
+      "supports": "PET, esterificación, policondensación, grados textiles y botellas."
+    },
+    {
+      "id": "P10",
+      "title": "Crystallization of Poly(ethylene terephthalate): A Review",
+      "organization": "Polymers, 2024",
+      "url": "https://www.mdpi.com/2073-4360/16/14/1975",
+      "supports": "Aplicaciones de PET en envases y fibras; síntesis."
+    },
+    {
+      "id": "P11",
+      "title": "Plastic Degradation and Its Environmental Implications with Special Reference to Poly(ethylene terephthalate)",
+      "organization": "Polymers, 2013",
+      "url": "https://www.mdpi.com/2073-4360/5/1/1",
+      "supports": "Transformación de PET por extrusión, inyección y soplado."
+    },
+    {
+      "id": "P12",
+      "title": "Producción de Petróleo y Gas",
+      "organization": "Secretaría de Energía, Argentina",
+      "url": "https://www.argentina.gob.ar/economia/energia/hidrocarburos/produccion-de-petroleo-y-gas",
+      "supports": "Producción primaria nacional."
+    },
+    {
+      "id": "P13",
+      "title": "Elaboración de combustibles",
+      "organization": "Secretaría de Energía, Datos Argentina",
+      "url": "https://www.datos.gob.ar/dataset/energia-elaboracion-combustibles",
+      "supports": "Actividad de las refinerías argentinas; series de cargas y elaboración."
+    },
+    {
+      "id": "P14",
+      "title": "YPF Química: productos y complejos",
+      "organization": "YPF Química",
+      "url": "https://quimica.ypf.com/",
+      "supports": "Petroquímica argentina integrada con refinería, nafta virgen y aromáticos; aplicaciones industriales."
+    },
+    {
+      "id": "P15",
+      "title": "Identification and Recycling of Polyolefins: Case Study of PE and PP",
+      "organization": "Industrial & Engineering Chemistry Research, ACS",
+      "url": "https://pubs.acs.org/iecred/article/65/1/27/5083310",
+      "supports": "Polimerización de olefinas, grados de PE/PP y usos."
+    },
+    {
+      "id": "S01",
+      "title": "Overview of the soybean process in the crushing industry",
+      "organization": "OCL, 2020",
+      "url": "https://doi.org/10.1051/ocl/2020047",
+      "supports": "Preparación, extracción, harina, desgomado y lecitina."
+    },
+    {
+      "id": "S02",
+      "title": "Soybean Processing: Operations",
+      "organization": "National Oilseed Processors Association (NOPA)",
+      "url": "https://www.nopa.org/soybean-processing-products",
+      "supports": "Flujo industrial de aceite, harina, lecitina, biodiésel y glicerina."
+    },
+    {
+      "id": "S03",
+      "title": "Introduction to Degumming",
+      "organization": "American Oil Chemists’ Society (AOCS)",
+      "url": "https://www.aocs.org/resource/introduction-to-degumming/",
+      "supports": "Hidratación y separación de gomas; lecitina."
+    },
+    {
+      "id": "S04",
+      "title": "Emulsions: making oil and water mix",
+      "organization": "AOCS",
+      "url": "https://www.aocs.org/resource/emulsions-making-oil-and-water-mix/",
+      "supports": "Función emulsificante de la lecitina de soja."
+    },
+    {
+      "id": "S05",
+      "title": "Biodiesel Production and Distribution",
+      "organization": "U.S. Department of Energy, AFDC",
+      "url": "https://afdc.energy.gov/fuels/biodiesel-production",
+      "supports": "Aceites, alcohol, catalizador, ésteres y glicerol."
+    },
+    {
+      "id": "S06",
+      "title": "Safety Assessment of Glycerin as Used in Cosmetics",
+      "organization": "Cosmetic Ingredient Review, registro PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31840548/",
+      "supports": "Glicerina de calidad cosmética, función humectante."
+    },
+    {
+      "id": "S07",
+      "title": "The influence of a cream containing 20% glycerin and its vehicle on skin barrier properties",
+      "organization": "International Journal of Cosmetic Science, registro PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18498456/",
+      "supports": "Uso de glicerina en cremas, no implica fórmula completa."
+    },
+    {
+      "id": "S08",
+      "title": "Technology of production of edible flours and protein products from soybeans, chapter 8",
+      "organization": "FAO",
+      "url": "https://www.fao.org/4/t0532e/t0532e09.htm",
+      "supports": "Extracción acuosa y acondicionamiento de bebidas de soja; variantes."
+    },
+    {
+      "id": "S09",
+      "title": "Tofu – Food Source Information",
+      "organization": "Colorado State University",
+      "url": "https://www.chhs.colostate.edu/fsi/food-articles/complex-food/tofu/",
+      "supports": "Preparación de extracto, coagulación, prensado y envasado."
+    },
+    {
+      "id": "S10",
+      "title": "Indicadores de bioeconomía: soja y biodiésel",
+      "organization": "Secretaría de Agricultura, Ganadería y Pesca, Argentina",
+      "url": "https://www.magyp.gob.ar/sitio/areas/observatorio_bioeconomia/indicadores/06/index.php",
+      "supports": "Cadena nacional soja, harinas, aceites y biodiésel."
+    },
+    {
+      "id": "S11",
+      "title": "Tips for Feeding Poultry Wisely",
+      "organization": "South Dakota State University Extension",
+      "url": "https://extension.sdstate.edu/tips-feeding-poultry-wisely",
+      "supports": "Ejemplo de raciones con maíz y harina de soja; otros nutrientes."
+    },
+    {
+      "id": "M01",
+      "title": "Frequently Asked Questions",
+      "organization": "Corn Refiners Association",
+      "url": "https://corn.org/about-cra/faq/",
+      "supports": "Molienda húmeda, fracciones, hidrólisis y fermentación."
+    },
+    {
+      "id": "M02",
+      "title": "Product Safety and Quality",
+      "organization": "Corn Refiners Association",
+      "url": "https://corn.org/policies/product-safety-quality/",
+      "supports": "Separación por remojo; jarabes, enzimas y grados alimentarios."
+    },
+    {
+      "id": "M03",
+      "title": "OSHA Technical Manual, Section IV, Chapter 5",
+      "organization": "OSHA",
+      "url": "https://www.osha.gov/otm/section-4-safety-hazards/chapter-5",
+      "supports": "Producción de etanol por rutas húmeda y seca; fermentación, destilación y coproductos."
+    },
+    {
+      "id": "M04",
+      "title": "Maize in human nutrition – Processing of whole maize",
+      "organization": "FAO",
+      "url": "https://www.fao.org/4/t0395e/t0395e05.htm",
+      "supports": "Molienda seca y húmeda; sémola y harina."
+    },
+    {
+      "id": "M05",
+      "title": "Processing maize flour and corn meal food products",
+      "organization": "Annals of the New York Academy of Sciences",
+      "url": "https://doi.org/10.1111/nyas.12299",
+      "supports": "Fracciones de molienda seca y distintas harinas."
+    },
+    {
+      "id": "M06",
+      "title": "Arcor/Ingredion: la conformación de Ingrear fue subordinada al cumplimiento de medidas estructurales y conductuales",
+      "organization": "Comisión Nacional de Defensa de la Competencia, Argentina",
+      "url": "https://www.argentina.gob.ar/node/440892",
+      "supports": "Producción local de almidón, glucosa, jarabes, aceite, germen y adhesivos; cartón corrugado."
+    },
+    {
+      "id": "M07",
+      "title": "Agronegocios Hoy",
+      "organization": "Grupo Arcor",
+      "url": "https://www.arcor.com/es/agronegocios-hoy",
+      "supports": "Producción declarada de harina, sémola, almidón, aceite y azúcares en Argentina."
+    },
+    {
+      "id": "M08",
+      "title": "Productos de Maíz",
+      "organization": "Alimentos Argentinos, Secretaría de Agricultura",
+      "url": "https://alimentosargentinos.magyp.gob.ar/contenido/revista/ediciones/32/cadenas/farinaceos_maiz.htm",
+      "supports": "Hidrólisis parcial para jarabes y productos argentinos de molienda; documento histórico."
+    },
+    {
+      "id": "M09",
+      "title": "Resolución 611/2025",
+      "organization": "Ministerio de Economía, Argentina",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resolucion-611-2025-422073/texto",
+      "supports": "Evidencia documental de bioetanol de maíz destinado a mezcla; no se usan precios ni porcentajes vigentes."
+    },
+    {
+      "id": "M10",
+      "title": "Ingeo Technology",
+      "organization": "NatureWorks",
+      "url": "https://natureworksllc.com/technologies-and-products/ingeo-technology",
+      "supports": "Ruta comercial internacional de almidón a ácido láctico, lactida y PLA; V2."
+    },
+    {
+      "id": "W01",
+      "title": "Descriptions of manufacturing processes",
+      "organization": "FAO",
+      "url": "https://www.fao.org/4/t0269e/t0269e03.htm",
+      "supports": "Aserrado, madera, tableros y ligantes."
+    },
+    {
+      "id": "W02",
+      "title": "The potential use of wood residues for energy generation",
+      "organization": "FAO",
+      "url": "https://www.fao.org/4/T0269E/t0269e08.htm",
+      "supports": "Residuos de aserradero, astillas, tableros y pellets."
+    },
+    {
+      "id": "W03",
+      "title": "Classifications and definitions",
+      "organization": "FAO",
+      "url": "https://www.fao.org/4/x2101e/x2101e5c.htm",
+      "supports": "Madera en rollo, astillas, residuos y productos forestales."
+    },
+    {
+      "id": "W04",
+      "title": "Basics of Paper Manufacturing",
+      "organization": "Oklahoma State University Extension",
+      "url": "https://extension.okstate.edu/fact-sheets/basics-of-paper-manufacturing",
+      "supports": "Preparación de pasta, formación, prensado y secado del papel; tissue."
+    },
+    {
+      "id": "W05",
+      "title": "Corrugated board production",
+      "organization": "FEFCO",
+      "url": "https://www.fefco.org/node/1588",
+      "supports": "Papeles liner y fluting, adhesivo de almidón y conversión a cajas."
+    },
+    {
+      "id": "W06",
+      "title": "Extrusion coating and lamination",
+      "organization": "Holmen Iggesund, Paperboard Manual",
+      "url": "https://www.iggesund.com/insights/paperboard-know-how/paperboard-manual/paperboard-manual-publication/from-forest-to-market/extrusion-coating-and-lamination/",
+      "supports": "Recubrimiento de papel/cartulina con PE y otros materiales."
+    },
+    {
+      "id": "W07",
+      "title": "Foresto Industria",
+      "organization": "INTI, Argentina",
+      "url": "https://www.argentina.gob.ar/inti/servicios-inti/foresto-industria",
+      "supports": "Sectores nacionales de celulosa/papel, tableros y muebles."
+    },
+    {
+      "id": "W08",
+      "title": "El mundo del producto – productos forestales y madereros",
+      "organization": "Cancillería Argentina",
+      "url": "https://chamb.cancilleria.gob.ar/es/el-mundo-del-producto-productos-forestales-y-madereros",
+      "supports": "Cadena nacional, aserrado, tableros, muebles, pellets y envases."
+    },
+    {
+      "id": "W09",
+      "title": "Glossary",
+      "organization": "Confederation of European Paper Industries (CEPI)",
+      "url": "https://sustainability.cepi.org/glossary/",
+      "supports": "Pasta, papel/cartón, residuos y biomasa."
+    },
+    {
+      "id": "W10",
+      "title": "A packaging material comprising a polymer coating (AU2022398519A1)",
+      "organization": "Solicitud de patente, registro Google Patents",
+      "url": "https://patents.google.com/patent/AU2022398519A1/en",
+      "supports": "Ejemplo de vasos de cartulina con recubrimiento y termosellado; evidencia técnica, no prueba de mercado argentino."
+    },
+    {
+      "id": "W11",
+      "title": "Method for manufacturing a tissue paper web and tissue paper web product thus obtained (WO2026068474A1)",
+      "organization": "Solicitud de patente, registro Google Patents",
+      "url": "https://patents.google.com/patent/WO2026068474A1/en",
+      "supports": "Conversión de bobinas tissue en rollos de papel higiénico; corroboración de operaciones."
+    },
+    {
+      "id": "A01",
+      "title": "Resolución 366/2024 – actividad de desmotadora de algodón",
+      "organization": "INASE, Argentina",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-366-2024-402918/texto",
+      "supports": "Separación de fibra y semilla; actividad local."
+    },
+    {
+      "id": "A02",
+      "title": "La cadena textil-indumentaria",
+      "organization": "Fundar, Argentina",
+      "url": "https://fund.ar/publicacion/la-cadena-textil-indumentaria/",
+      "supports": "Fibra, hilados, tejidos y confección nacionales."
+    },
+    {
+      "id": "A03",
+      "title": "Cotton: From Field to Fabric – Yarn Production",
+      "organization": "National Cotton Council of America",
+      "url": "https://www.cotton.org/pubs/cottoncounts/fieldtofabric/yarn.cfm",
+      "supports": "Preparación, cardado, estirado e hilatura."
+    },
+    {
+      "id": "A04",
+      "title": "Cotton: From Field to Fabric – Fabric Manufacturing",
+      "organization": "National Cotton Council of America",
+      "url": "https://www.cotton.org/pubs/cottoncounts/fieldtofabric/fabric.cfm",
+      "supports": "Tejeduría plana y de punto."
+    },
+    {
+      "id": "A05",
+      "title": "Cotton: From Field to Fabric – Cotton Fabrics",
+      "organization": "National Cotton Council of America",
+      "url": "https://www.cotton.org/pubs/cottoncounts/fieldtofabric/fabrics.cfm",
+      "supports": "Preparación, tintura y acabado de tejidos."
+    },
+    {
+      "id": "A06",
+      "title": "A one bath chemo-enzymatic process for preparation of absorbent cotton",
+      "organization": "Publicación científica, ScienceDirect",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2213020916300659",
+      "supports": "Eliminación de ceras e impurezas para algodón absorbente."
+    },
+    {
+      "id": "A07",
+      "title": "Cotton: From Field to Fabric – Cottonseed",
+      "organization": "National Cotton Council of America",
+      "url": "https://www.cotton.org/pubs/cottoncounts/fieldtofabric/cottonseed.cfm?renderforprint=1",
+      "supports": "Deslintado, descascarado y extracción de aceite de semilla."
+    },
+    {
+      "id": "A08",
+      "title": "Cottonseed Oil",
+      "organization": "PubChem, National Library of Medicine",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Cottonseed-Oil",
+      "supports": "Aceite refinado y control de gosipol."
+    },
+    {
+      "id": "A09",
+      "title": "Algodón – semillas destino industrial",
+      "organization": "Datos Argentina, Agroindustria",
+      "url": "https://www.datos.gob.ar/dataset/agroindustria-algodon---semillas-destino-industrial",
+      "supports": "Destino industrial de semilla de algodón; aceite y subproductos nacionales."
+    },
+    {
+      "id": "A10",
+      "title": "Towards polycotton waste valorisation: depolymerisation of cotton to glucose with polyester preservation",
+      "organization": "RSC Sustainability, 2025",
+      "url": "https://pubs.rsc.org/en/content/articlehtml/2025/su/d5su00230c",
+      "supports": "Mezcla de algodón y poliéster por hilatura o combinación de hilos en tejido."
+    },
+    {
+      "id": "A11",
+      "title": "SEMILLA SEGURA: una forma de control sobre OVGM no autorizados en semilla de algodón",
+      "organization": "INASE, Argentina",
+      "url": "https://www.argentina.gob.ar/node/302560",
+      "supports": "Desmote y deslintado; linter como candidato V2."
+    },
+    {
+      "id": "X01",
+      "title": "Ley 27.640 – Biocombustibles",
+      "organization": "Congreso de la Nación Argentina",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-27640-352587/texto",
+      "supports": "Marco documentado de mezcla de bioetanol con nafta y biodiésel con gasoil; texto original."
+    },
+    {
+      "id": "X02",
+      "title": "Resolución 689/2022, texto actualizado",
+      "organization": "Ministerio de Economía, Argentina",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-689-2022-372895/actualizacion",
+      "supports": "Definiciones, requisitos de calidad y mezclas; sin fijar porcentajes."
+    },
+    {
+      "id": "X03",
+      "title": "La producción de granos alcanzó una cosecha récord que superó las 163 millones de toneladas en la campaña 2025/26",
+      "organization": "Secretaría de Agricultura, Argentina",
+      "url": "https://www.argentina.gob.ar/noticias/la-produccion-de-granos-alcanzo-una-cosecha-record-que-supero-las-163-millones-de-toneladas",
+      "supports": "Existencia de producción de soja y maíz; no se reproducen cifras."
+    },
+    {
+      "id": "X04",
+      "title": "Evolución de la molienda mensual de granos oleaginosos, producción de aceites, pellets y expellers",
+      "organization": "Secretaría de Agricultura, Argentina",
+      "url": "https://magyp.gob.ar/sitio/areas/ss_mercados_agropecuarios/areas/granos/_archivos/000058_Estad%C3%ADsticas/000032_Evolucion%20de%20la%20Molienda%20%28Cereales%20y%20Oleaginosas%29/000002_Evoluci%C3%B3n%20de%20la%20Molienda%20Mensual%20-%20Oleaginosas/000002_Evoluci%C3%B3n%20de%20la%20Molienda%20Mensual%20-%20Oleaginosas.php",
+      "supports": "Molienda y producción oleaginosa argentina (soja y algodón)."
+    },
+    {
+      "id": "P16",
+      "title": "Datos de mercado – Productores de materias primas plásticas",
+      "organization": "Ecoplas, Argentina",
+      "url": "https://ecoplas.org.ar/datos-de-mercado/",
+      "supports": "Capacidades históricas de PE, PP, PVC, PS y PET (tabla de 2017); no prueba de suministro petrolero ni operación actual."
+    },
+    {
+      "id": "S12",
+      "title": "Technology of production of edible flours and protein products from soybeans",
+      "organization": "FAO",
+      "url": "https://www.fao.org/4/t0532e/t0532e00.htm",
+      "supports": "Rutas de harinas alimentarias, concentrados, aislados, texturizados y fermentados; V2."
+    },
+    {
+      "id": "M11",
+      "title": "Ethanol Production",
+      "organization": "U.S. Department of Energy, AFDC",
+      "url": "https://afdc.energy.gov/fuels/ethanol-production",
+      "supports": "Rutas seca y húmeda; coproductos y etanol celulósico; V2."
+    },
+    {
+      "id": "W12",
+      "title": "Dissolving-grade pulp: a sustainable source for fiber production",
+      "organization": "Wood Science and Technology",
+      "url": "https://link.springer.com/article/10.1007/s00226-023-01519-w",
+      "supports": "Pasta de disolución y fibras regeneradas de celulosa; V2."
+    }
+  ],
+  "externalRequirements": [
+    {
+      "operation": "Refinación, paraxileno",
+      "requirements": "Hidrógeno según tratamiento, catalizadores, energía y recuperación selectiva.",
+      "sourceIds": [
+        "P01",
+        "P07"
+      ]
+    },
+    {
+      "operation": "Etilenglicol",
+      "requirements": "Oxígeno, agua, catalizador; óxido de etileno como intermedio no desplegado.",
+      "sourceIds": [
+        "P06"
+      ]
+    },
+    {
+      "operation": "PTA",
+      "requirements": "Oxígeno/aire, medio de reacción y catalizadores; purificación.",
+      "sourceIds": [
+        "P08"
+      ]
+    },
+    {
+      "operation": "Extracción de aceite",
+      "requirements": "Solvente recuperado o vía alternativa por prensa; pretratamientos y energía.",
+      "sourceIds": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "operation": "Transesterificación",
+      "requirements": "Alcohol (normalmente metanol) y catalizador; acondicionamiento del aceite y separación.",
+      "sourceIds": [
+        "S05"
+      ]
+    },
+    {
+      "operation": "Crema humectante",
+      "requirements": "Glicerina cosmética más fase acuosa, oleosa y otros formulantes; no receta.",
+      "sourceIds": [
+        "S06",
+        "S07"
+      ]
+    },
+    {
+      "operation": "Tofu",
+      "requirements": "Agua y coagulante alimentario apropiado.",
+      "sourceIds": [
+        "S08",
+        "S09"
+      ]
+    },
+    {
+      "operation": "Hidrolizado y bioetanol",
+      "requirements": "Agua, enzimas/auxiliares de hidrólisis; levaduras y nutrientes; destilación y deshidratación.",
+      "sourceIds": [
+        "M01",
+        "M03",
+        "M11"
+      ]
+    },
+    {
+      "operation": "Tablero de partículas",
+      "requirements": "Ligante/resina, calor y presión.",
+      "sourceIds": [
+        "W01"
+      ]
+    },
+    {
+      "operation": "Pasta/papel",
+      "requirements": "Agua, reactivos y aditivos de acuerdo con grado y proceso.",
+      "sourceIds": [
+        "W04",
+        "W09"
+      ]
+    },
+    {
+      "operation": "Algodón absorbente y aceite de algodón",
+      "requirements": "Agentes de limpieza y refinación apropiados; control de contaminantes y gosipol.",
+      "sourceIds": [
+        "A06",
+        "A07",
+        "A08",
+        "A09"
+      ]
+    }
+  ]
+}
