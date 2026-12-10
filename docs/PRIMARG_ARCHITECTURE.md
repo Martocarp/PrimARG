@@ -1,38 +1,39 @@
 # PRIMARG — Arquitectura técnica
 
-**Versión:** 0.1 · 10 de diciembre de 2026  
-**Estado:** especificación propuesta de CONTROL para concretar con los prompts de implementación. Las decisiones confirmadas se identifican explícitamente. No es autorización para iniciar código por sí sola.
+**Versión:** 0.2 · 10 de diciembre de 2026
+
+**Estado:** fundamentos y grafo interactivo implementados en los Encargos 01 y 02. Los trabajos posteriores requieren un encargo de CONTROL.
 
 ## 1. Stack y límites
 
 Confirmado: React + Vite + JavaScript + HTML + CSS, React Flow para el lienzo, Python offline. Aplicación estática sin backend, base de datos, autenticación ni servicios pagos obligatorios. Preferir dependencias mínimas, la API documentada de la versión compatible de React Flow (registrar versión real instalada) y archivos locales. No introducir TypeScript u otras tecnologías sin autorización. Python no es un requisito de ejecución para el visitante.
 
-Propuesto: usar JSON local y estado nativo de React; LocalStorage se deja pendiente de aprobación, por lo que la implementación base debe funcionar íntegramente en memoria. Despliegue estático; Vercel es candidato, no decisión cerrada. Registrar instrucciones de instalación, versiones reales y lockfile al inicializar el proyecto.
+Implementado con JSON local y estado nativo de React en memoria. LocalStorage sigue pendiente de aprobación. El README registra las versiones y los comandos. La elección de alojamiento y el despliegue siguen pendientes.
 
-## 2. Organización propuesta
+## 2. Organización
 
 - `docs/`: maestro, contenido, diseño, arquitectura.
 - `public/assets/images/`: cinco WebP entregados; `public/assets/icons/` si se usan archivos SVG externos; `public/assets/map/` si se aprueba cartografía vectorial local.
-- `scripts/`: `generate_graph.py`, `validate_graph.py` (o un módulo común y dos comandos sencillos).
+- `scripts/`: `generate_graph.py` y `validate_graph.py`.
 - `src/data/`: `graph.json` generado, `layout.json` con posiciones estables y editable de forma independiente.
-- `src/components/`: lienzo, nodos personalizados, iconografía, marca/introducción, controles y mapa decorativo.
-- `src/hooks/`, `src/utils/`, `src/styles/`: lógica de exploración y cámara, funciones puras y estilos; crear solo cuando exista una necesidad real.
-- `tests/`: pruebas de datos y de interacción según herramientas elegidas. `README.md`: instrucciones de ejecución, scripts, arquitectura breve, fuentes de recursos y limitaciones.
+- `src/components/`: `RootGraph` conecta el modelo con React Flow. `MaterialNode`, `IndustrialEdge` y `GraphControls` representan nodos, conexiones y controles.
+- `src/hooks/useGraphCamera.js` gestiona la cámara. `src/utils/exploration.js` contiene el índice, la profundidad y el reductor puro. `src/utils/relations.js` prepara el texto industrial y `src/styles/` contiene los estilos.
+- `tests/`: pruebas de datos con Python, unidad con Node y navegador con Puppeteer Core. El README explica los comandos, fuentes de recursos y limitaciones.
 
 No crear capas abstractas innecesarias. El `graph.json` es un artefacto derivado de INFO, no una segunda fuente de contenido mantenida a mano.
 
-## 3. Contrato de datos propuesto
+## 3. Contrato de datos
 
-Usar las tablas maestras de las secciones 10, 11, 12 y 15 de `PRIMARG_CONTENT.md`. No usar diagramas Mermaid para reconstruir datos. Mantener los 75 nodos, 79 aristas, 66 referencias y sus IDs exactos; no modificar la selección editorial ni inventar contenido. Las claves técnicas de abajo son propuestas, no cambios en el contenido.
+El generador usa las tablas maestras de las secciones 10, 11, 12 y 15 de `PRIMARG_CONTENT.md`. El catálogo conserva los 75 nodos, 79 aristas, 66 referencias y sus IDs exactos.
 
 | Colección | Campos mínimos |
 | --- | --- |
-| Grafo | `schemaVersion`, `rootIds`, `nodes`, `edges`, `groups`, `sources` |
+| Grafo | `schemaVersion`, `rootIds`, `nodes`, `edges`, `groups`, `sources`, `externalRequirements` |
 | Nodo | `id`, `name`, `type` (MP/PR/MI/PE), `origins` (P/S/M/W/A), `description`, `sourceIds`, `geography`, `notes` |
 | Arista | `id`, `source`, `target`, `relationType`, `groupId` (null si no hay grupo), `explanation`, `requirements`, `sourceIds`, `geography` |
 | Grupo | `id`, `mode` (AND/OR), `target`, `inputIds`, `edgeIds`, `notes`, `sourceIds` (cuando consten) |
 | Fuente | `id`, `title`, `organization`, `url`, `supports` |
-| Layout separado | ID de nodo → coordenadas finitas x/y en el lienzo; no inferir geografía del layout. |
+| Layout separado | ID de nodo → coordenadas finitas x/y del centro de la burbuja. |
 
 Raíces, en orden: `petroleo`, `soja`, `maiz`, `madera`, `algodon`. Mantener los siete tipos de relación originales; preservar las referencias `@id` y auxiliares en los requisitos. Mantener los siete grupos AND (J01–J07) y dos OR (A01–A02), sin convertirlos en nodos. Las imágenes de raíz se resuelven por ID; iconos por registro de ID → componente/archivo; nombres visuales abreviados solo si se conserva el nombre completo accesible. Evitar duplicar información derivable (p. ej. profundidad y adyacencia) salvo necesidad comprobada.
 
@@ -44,19 +45,19 @@ Validar unicidad, formato de IDs, raíces exactas, extremos de aristas, duplicad
 
 ## 5. Exploración, historial y cámara
 
-Mantener el sentido industrial `source → target` original; construir índices de entradas y salidas para navegar en ambos sentidos. Una selección añade a los visibles el propio nodo y sus vecinos inmediatos de ambos índices, sin depender de grupos AND/OR. No realizar expansión recursiva. Mantener conjuntos por ID de visibles y expandidos; selección e historial son independientes. Propuesta: mostrar las aristas reales cuyos dos extremos ya están visibles, sin duplicarlas. No usar nodos fantasma como requisitos de desbloqueo.
+El índice conserva la dirección industrial `source → target` y permite buscar entradas y salidas. El reductor agrega únicamente los vecinos inmediatos de los dos índices y almacena por ID los nodos visibles y expandidos. La vista deriva sus aristas del catálogo al filtrar por ambos extremos visibles. Los grupos se consultan por destino para aclarar la relación, con independencia de qué insumos ya se descubrieron.
 
 Estado inicial: solo cinco raíces, ninguna seleccionada, vista general. Al seleccionar un nodo: expandir vecinos, seleccionar y mostrar descripción, actualizar foco visual y cámara. La selección de un nodo ya expandido no debe volver a animar sus descubrimientos. Los nodos descubiertos nunca se eliminan por navegación ni deselección. Al pulsar una raíz activa por segunda vez, quitar foco de rama y recuperar vista general de todo lo descubierto sin expandir nuevamente.
 
-Propuesta de historial: guardar selección, contexto activo y viewport antes de cada cambio explícito de selección/vista; retroceder restaura ese contexto y cámara sin deshacer descubrimientos ni reexpandir. Los movimientos manuales no crean entradas de historial independientes. En un nodo compartido, mantener el contexto de la raíz desde la que se llegó si el nodo pertenece a ella; si no, destacar los orígenes del nodo seleccionado. Al seleccionar otra raíz, cambiar contexto a esa raíz. No atenuar la selección ni bloquear ramas secundarias. Encuadrar vista general no borra nodos; distinguir del botón retroceder. Si se autoriza LocalStorage después, versionar su contenido, validar IDs al restaurar y tolerar datos corruptos o almacenamiento no disponible.
+El historial guarda ID seleccionado, orígenes activos y transformación de cámara antes de un cambio explícito de selección o de salir al encuadre general. Retroceder restaura esos datos y conserva los conjuntos de descubrimiento y expansión. Los movimientos manuales se reflejan en la próxima captura de cámara. Un nodo compartido conserva los orígenes activos que comparte con el contexto previo. Si la intersección está vacía, toma sus orígenes del catálogo. Las ramas atenuadas conservan sus botones de selección. Recargar reinicia el estado.
 
 ## 6. Layout, conexiones y tamaños
 
-Propuesta: layout determinista predefinido/semiautomático generado una vez y ajustado visualmente, no simulación física continua. Cinco raíces en constelación orgánica central, expansión hacia sectores exteriores, posiciones únicas para nodos compartidos. No desplazar nodos ya descubiertos al expandir. Usar distancia mínima **dirigida** desde cualquiera de las cinco raíces para profundidad canónica (no distancia de navegación bidireccional ni longitud del historial). Diámetros de referencia de DISEÑO: 128, 100, 80, 64 y 52 px desde nivel 4. Reservar espacio de etiquetas y descripción activa; ajustar layout si se detectan solapamientos, no sacrificar legibilidad para encajar todos los elementos. Verificar con 5, 15, 35 y 75 nodos, incluidos nombres largos y convergencias.
+El archivo `layout.json` ubica cada ID una vez. Las raíces forman una constelación central y los derivados ocupan sectores exteriores. Se eligieron coordenadas editables para conservar la posición al expandir, cambiar de rama o redimensionar. Una búsqueda en anchura multiorigen asigna la primera distancia alcanzada siguiendo la dirección industrial. De ella surgen los diámetros base de 128, 100, 80, 64 y 52 px desde nivel 4. Al añadir un nodo al catálogo, se le asigna un centro propio y se comprueba el espacio de la burbuja, la etiqueta y la descripción.
 
-Dibujar conexiones bajo los nodos, con curvas que terminan en sus contornos. Mantener significado industrial aunque se recorran en ambos sentidos. Propuesta: líneas continuas para relaciones normales, discontinuas para alternativas; indicar explícitamente en contexto y texto accesible los requisitos conjuntos y auxiliares, incluso cuando aún no se descubrieron todos. No confundir aportes parciales con producción suficiente. Mostrar el nombre completo y la descripción activa bajo la burbuja, más aclaración breve de insumos si corresponde. No añadir panel lateral.
+Las curvas cuadráticas unen puntos de los contornos y quedan debajo de los nodos. Las aristas OR son discontinuas y llevan el tipo de relación en su texto accesible. Las demás son continuas y también identifican su tipo y sentido industrial. El nodo activo incorpora la descripción y aclara sus insumos necesarios, alternativas o requisitos adicionales con datos de INFO.
 
-Cámara: utilizar las capacidades de React Flow para pan, zoom y encuadre, adaptadas a nodos circulares personalizados. Encuadrar selección, etiqueta, descripción y vecinos si cabe sin perder legibilidad; evitar zoom acumulativo infinito. Usar los límites, duraciones y reglas responsive de DISEÑO como valores iniciales, con ajustes justificados por pruebas. Respetar interacción manual, zoom del navegador y reducción de movimiento. En móviles, no esconder contenido bajo encabezado/controles.
+La cámara usa `getViewportForBounds` y `setViewport` de React Flow. Al seleccionar, calcula el encuadre de la burbuja y su texto e incluye vecinos si el zoom resultante permite leer cómodamente. Mantiene un máximo de 3× y permite bajar a 0,04× para incluir la red completa en pantallas angostas. La animación dura hasta 450 ms, cede a los gestos manuales y es inmediata con reducción de movimiento. El encuadre reserva margen para los controles. Al redimensionar se vuelve a calcular el encuadre con las nuevas dimensiones.
 
 ## 7. Identidad y recursos
 
@@ -79,4 +80,4 @@ La cartografía definitiva no está incluida: requiere fuente precisa, represent
 3. Aplicar MATERIA y recursos SVG, responsive y accesibilidad; revisar contra guía visual.
 4. Refinar, revisar contenido/fuentes, cartografía y permisos, documentar y probar producción. Publicar solo con autorización expresa.
 
-Cada encargo de CONTROL puede combinar tareas cuando sea conveniente, pero debe tener alcance explícito. No efectuar commits, push, merge ni despliegues sin autorización. El propietario delega implementación, no decisiones de alcance.
+El Encargo 02 autorizó los commits y el push normal a `main` de `https://github.com/Martocarp/PrimARG.git`. Cada encargo posterior requiere su propia autorización para commits, operaciones remotas y despliegue.

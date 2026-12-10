@@ -1,8 +1,11 @@
 # PRIMARG — Documento maestro
 
-**Versión:** 0.2 · consolidación previa a la implementación  
-**Fecha:** 10 de diciembre de 2026  
-**Estado:** contenido y dirección visual aprobados; especificación técnica preparada para revisión y ejecución por encargos explícitos.  
+**Versión:** 0.3 · fundamentos y grafo interactivo
+
+**Fecha:** 10 de diciembre de 2026
+
+**Estado:** fundamentos y exploración del grafo implementados. Dirección visual aprobada para el diseño definitivo.
+
 **Responsable:** CONTROL. **Autoridad final:** propietario.
 
 ## 1. Propósito y alcance
@@ -39,7 +42,7 @@ Diferenciar transformación directa, rutas agrupadas, alternativas y aportes con
 
 **CONFIRMADO:** React, Vite, JavaScript, HTML y CSS; React Flow para el lienzo y Python como herramienta auxiliar de conversión y validación offline. No backend permanente, base de datos, cuentas, autenticación ni servicios pagos obligatorios. Separar contenido, lógica y presentación; código mantenible y comprensible para que el propietario pueda aprender React Flow y Python.
 
-**PROPUESTO por CONTROL:** JSON local generado a partir de las tablas maestras; posiciones estables en archivo separado; profundidad canónica mínima dirigida desde las raíces; historial de selección y cámara; estado nativo React; LocalStorage como posible persistencia; pruebas unitarias/de interacción; Vercel como candidato de despliegue. Ver `PRIMARG_ARCHITECTURE.md` para los contratos técnicos propuestos. No interpretar estas propuestas como autorización para programar sin un prompt específico. No elegir versiones de dependencias ni proveedor de alojamiento definitivo por anticipado.
+**CONFIRMADO e implementado:** JSON generado de las tablas maestras, coordenadas fijas por ID, tamaños por profundidad dirigida mínima, estado nativo de React, historial de selección y cámara, y pruebas de datos, lógica e interacción. La sesión empieza con las cinco raíces y se reinicia al recargar la página. LocalStorage sigue **PROPUESTO**. Ver `PRIMARG_ARCHITECTURE.md` para el funcionamiento y los ajustes pendientes.
 
 ## 6. Roles y metodología
 
@@ -61,10 +64,10 @@ Cada prompt de Codex debe indicar contexto, objetivo, alcance, requisitos funcio
 | --- | --- | --- |
 | 0 — Organización | Completada operativamente | Contextualizar Codex mediante documentos y primer encargo. |
 | 1 — Contenido | Aprobada para implementar | Mantener catálogo; revisión de fuentes y exactitud antes de publicar. |
-| 2 — Arquitectura | Preparada para revisión | Aprobar propuestas técnicas restantes; ejecutar conversión/validación y construir base. |
+| 2 — Arquitectura | Base implementada | Conversión y validación offline, datos locales, layout, estado de sesión y cámara. |
 | 3 — Diseño | Dirección aprobada | Validar logo, cartografía, contraste, móvil y mockups durante implementación. |
-| 4 — Implementación | Pendiente | React/Vite, datos, grafo, exploración bidireccional, SVG, diseño y pruebas. |
-| 5 — Publicación | Pendiente | Revisión integral, licencias, documentación, GitHub, despliegue y portfolio bajo autorización. |
+| 4 — Implementación | Grafo interactivo implementado | Pendientes los SVG definitivos, el refinamiento visual y la revisión integral de accesibilidad. |
+| 5 — Publicación | Aplicación pendiente de despliegue | GitHub autorizado para el código del Encargo 02. Quedan la revisión integral, licencias y publicación de la aplicación bajo autorización. |
 
 El trabajo de INFO y DISEÑO se realizó en paralelo por decisión del propietario. No iniciar automáticamente tareas ajenas al encargo vigente.
 
@@ -84,7 +87,9 @@ V2: nuevas materias primas y ramificaciones después de publicar el portfolio; f
 | 2026-12-10 | 0.2 | Cinco imágenes generadas aprobadas y SVG para los 70 derivados. | CONFIRMADO |
 | 2026-12-10 | 0.2 | JSON, estrategia de layout, historial, estado, persistencia, pruebas y despliegue. | PROPUESTO (ver arquitectura) |
 | 2026-12-10 | 0.2 | Paquete inicial con documentos y recursos; conversión a WebP de las cinco imágenes. | Preparado por CONTROL |
+| 2026-12-10 | 0.3 | Encargos 01 y 02. Fundamentos, datos generados y exploración progresiva de las 79 aristas con cámara e historial. | Implementado |
+| 2026-12-10 | 0.3 | GitHub `Martocarp/PrimARG`, rama `main`. Autorización expresa para los commits y el push normal del Encargo 02, sin despliegue. | Autorización acotada al encargo |
 
 ## 10. Próxima acción
 
-Extraer el paquete en la raíz de PRIMARG, abrir esa carpeta en Codex y ejecutar exclusivamente el primer prompt que indique CONTROL. Todavía no existe código de aplicación, JSON operativo, cartografía final ni iconografía derivada en este paquete.
+El Encargo 03 queda a la espera del prompt de CONTROL. El grafo ya ofrece una representación provisional y deja pendientes el logotipo, la cartografía, la tipografía completa, la iconografía derivada y la revisión visual y accesible integral.

@@ -10,8 +10,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "npm run test:data && npm run test:browser",
+    "test": "npm run test:data && npm run test:graph && npm run test:browser",
     "test:data": "python -m unittest discover -s tests -v",
+    "test:graph": "node --test tests/exploration.test.js",
     "test:browser": "node --test tests/initial-screen.test.js"
   },
   "dependencies": {
