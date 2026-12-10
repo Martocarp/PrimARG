@@ -1,8 +1,8 @@
 # PRIMARG — Arquitectura técnica
 
-**Versión:** 0.2 · 10 de diciembre de 2026
+**Versión:** 0.4 · 10 de diciembre de 2026
 
-**Estado:** fundamentos y grafo interactivo implementados en los Encargos 01 y 02. Los trabajos posteriores requieren un encargo de CONTROL.
+**Estado:** fundamentos, grafo, MATERIA, cámara contextual y navegación táctil y textual implementados en los Encargos 01 a 04.
 
 ## 1. Stack y límites
 
@@ -13,11 +13,12 @@ Implementado con JSON local y estado nativo de React en memoria. LocalStorage si
 ## 2. Organización
 
 - `docs/`: maestro, contenido, diseño, arquitectura.
-- `public/assets/images/`: cinco WebP entregados; `public/assets/icons/` si se usan archivos SVG externos; `public/assets/map/` si se aprueba cartografía vectorial local.
-- `scripts/`: `generate_graph.py` y `validate_graph.py`.
-- `src/data/`: `graph.json` generado, `layout.json` con posiciones estables y editable de forma independiente.
-- `src/components/`: `RootGraph` conecta el modelo con React Flow. `MaterialNode`, `IndustrialEdge` y `GraphControls` representan nodos, conexiones y controles.
-- `src/hooks/useGraphCamera.js` gestiona la cámara. `src/utils/exploration.js` contiene el índice, la profundidad y el reductor puro. `src/utils/relations.js` prepara el texto industrial y `src/styles/` contiene los estilos.
+- `public/assets/` contiene las cinco imágenes WebP, dos WOFF2 con sus licencias y el planisferio SVG.
+- `scripts/` contiene `generate_graph.py`, `validate_graph.py` y `generate_map.py`. Los archivos GeoJSON de entrada pueden conservarse en la caché local.
+- `src/data/` contiene `graph.json`, las coordenadas estables de `layout.json` y el registro `nodeIcons.js`.
+- `src/components/` contiene el lienzo de React Flow, los componentes de nodos, conexiones y controles, el registro visual compartido `NodeIcon` y el encabezado `BrandHeader`.
+- `src/hooks/useGraphCamera.js` gestiona el viewport. `src/utils/camera.js` calcula sus encuadres. La exploración, el texto industrial y los estilos conservan sus módulos independientes.
+- `ReadingLayer.jsx` muestra la ficha y los nombres prioritarios en coordenadas de pantalla. `readingLayout.js` proyecta las burbujas y busca espacio cercano para la ficha y las etiquetas. `useCanvasGestures.js` descarta activaciones accidentales al terminar un gesto táctil.
 - `tests/`: pruebas de datos con Python, unidad con Node y navegador con Puppeteer Core. El README explica los comandos, fuentes de recursos y limitaciones.
 
 No crear capas abstractas innecesarias. El `graph.json` es un artefacto derivado de INFO, no una segunda fuente de contenido mantenida a mano.
@@ -55,15 +56,21 @@ El historial guarda ID seleccionado, orígenes activos y transformación de cám
 
 El archivo `layout.json` ubica cada ID una vez. Las raíces forman una constelación central y los derivados ocupan sectores exteriores. Se eligieron coordenadas editables para conservar la posición al expandir, cambiar de rama o redimensionar. Una búsqueda en anchura multiorigen asigna la primera distancia alcanzada siguiendo la dirección industrial. De ella surgen los diámetros base de 128, 100, 80, 64 y 52 px desde nivel 4. Al añadir un nodo al catálogo, se le asigna un centro propio y se comprueba el espacio de la burbuja, la etiqueta y la descripción.
 
-Las curvas cuadráticas unen puntos de los contornos y quedan debajo de los nodos. Las aristas OR son discontinuas y llevan el tipo de relación en su texto accesible. Las demás son continuas y también identifican su tipo y sentido industrial. El nodo activo incorpora la descripción y aclara sus insumos necesarios, alternativas o requisitos adicionales con datos de INFO.
+Las curvas conectan los contornos y se dibujan debajo de las burbujas. La curva habitual es cuadrática. Si una conexión activa desciende hacia la zona de la descripción, una curva cúbica pasa por el lateral de la etiqueta. Las aristas OR son discontinuas y llevan su tipo en el texto accesible. El nodo activo incorpora la descripción y aclara sus insumos necesarios, alternativas o requisitos adicionales con datos de INFO.
 
-La cámara usa `getViewportForBounds` y `setViewport` de React Flow. Al seleccionar, calcula el encuadre de la burbuja y su texto e incluye vecinos si el zoom resultante permite leer cómodamente. Mantiene un máximo de 3× y permite bajar a 0,04× para incluir la red completa en pantallas angostas. La animación dura hasta 450 ms, cede a los gestos manuales y es inmediata con reducción de movimiento. El encuadre reserva margen para los controles. Al redimensionar se vuelve a calcular el encuadre con las nuevas dimensiones.
+La cámara usa `getViewportForBounds` y `setViewport` de React Flow. Usa las dimensiones medidas de cada etiqueta y reúne la selección, su descripción, el nodo anterior y los vecinos visibles. Si el grupo exige reducir demasiado la escala, prueba primero el nodo de llegada y después agrega vecinos por cercanía. Los umbrales de referencia para incluir todo el grupo son 0,58× en escritorio y 0,77× en vistas compactas. La escala automática objetivo va de 0,94× a 1,06× en escritorio y de 1,00× a 1,12× en vistas compactas. Para suavizar la aproximación entre selecciones, conserva escalas cercanas y limita los aumentos consecutivos al 30 % cuando ya está en un recorrido. La escala manual admite de 0,04× a 3×.
+
+La transición de cámara usa interpolación lineal de hasta 450 ms, cede a los gestos manuales y es inmediata con reducción de movimiento. El encuadre reserva margen para los controles. Al redimensionar se calcula con las nuevas dimensiones del lienzo. Retroceder restaura el viewport registrado.
+
+La ficha de lectura vive fuera de la transformación de React Flow. En escritorio, busca sitio debajo de la burbuja y se desplaza hacia una posición cercana si las cajas se cruzan. Cuando el grafo ocupa todo el espacio disponible para la ficha, reserva una fila inferior desplazable para esa selección. Es la misma presentación de la vista compacta. La cámara usa la altura restante del lienzo. La descripción usa 16 px y los botones de navegación 15 px con una altura mínima de 44 px. Los nombres de las raíces se ubican fuera de la transformación y evitan las burbujas y otras etiquetas prioritarias. Por debajo de 0,74× se simplifican las etiquetas secundarias. El nombre accesible sigue en el botón de cada burbuja.
+
+La navegación textual obtiene las entradas y salidas de los índices del grafo y llama a la acción de selección de las burbujas. El historial sigue registrando un solo cambio por selección. Con teclado, el foco pasa al título de la ficha para facilitar la próxima selección. React Flow procesa la pinza y el arrastre sobre el lienzo. El umbral de seis píxeles y el seguimiento de punteros distinguen el movimiento del toque breve. La tarjeta y la página conservan los gestos nativos fuera del lienzo.
 
 ## 7. Identidad y recursos
 
 Aplicar `PRIMARG_DESIGN.md`, especialmente paleta, Cabin, logo, mapa fijo y estados. Las imágenes de raíz están aprobadas y preparadas en WebP cuadrado 512×512; recorte circular mediante CSS. Son imágenes generadas con ChatGPT, no fotografías documentales. No volver a generarlas sin autorización. Registrar su procedencia y verificar condiciones aplicables antes de publicación. Para 70 derivados, crear iconos SVG simples y apropiados (no emoji, no imágenes raster, no icono universal); preferir `currentColor` y trazos redondeados para adaptar selección, hover y atenuación. Reutilizar primitivas sin confundir conceptos.
 
-La cartografía definitiva no está incluida: requiere fuente precisa, representación territorial apropiada y licencia comprobada. No sustituirla por cartografía inventada o generada por IA. La referencia exacta del logo tampoco está incluida; reproducir la guía y señalar que la validación visual sigue pendiente. Verificar licencia de Cabin y de cualquier recurso externo incorporado. No incorporar videos no aprobados.
+El logotipo usa un subconjunto local de Montserrat 900 y franjas CSS. Cabin se sirve en WOFF2 latino variable. Ambas fuentes incluyen su licencia SIL OFL 1.1. La capa fija de Natural Earth combina la perspectiva argentina de países con un trazo discontinuo para el reclamo antártico. El README indica las fuentes, los términos y el límite de esta cartografía generalizada. Los trazados de nodos comparten un viewBox de 32 × 32 y se colorean mediante CSS. La suite comprueba que cada derivado tenga un icono propio.
 
 ## 8. Pruebas y criterios de aceptación
 
@@ -80,4 +87,4 @@ La cartografía definitiva no está incluida: requiere fuente precisa, represent
 3. Aplicar MATERIA y recursos SVG, responsive y accesibilidad; revisar contra guía visual.
 4. Refinar, revisar contenido/fuentes, cartografía y permisos, documentar y probar producción. Publicar solo con autorización expresa.
 
-El Encargo 02 autorizó los commits y el push normal a `main` de `https://github.com/Martocarp/PrimARG.git`. Cada encargo posterior requiere su propia autorización para commits, operaciones remotas y despliegue.
+El Encargo 02 autorizó los commits y el push normal a la rama pública. Los Encargos 03 y 04 quedan en la copia local. El mantenimiento permanente de exclusiones está en `AGENTS.md`. Las imágenes de `docs/media/` son evidencia pública para el README. Los perfiles y capturas de prueba se guardan en rutas excluidas.

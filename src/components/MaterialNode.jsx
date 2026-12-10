@@ -1,13 +1,14 @@
 import React from 'react';
 import { Handle, Position } from '@xyflow/react';
+import { NodeIcon } from './NodeIcon.jsx';
 
 export function MaterialNode({ id, data }) {
-  const { record, imageUrl, active, dimmed, expanded, context, select, revealFocus } = data;
-  const detailId = `detail-${id}`;
+  const { record, imageUrl, active, dimmed, expanded, select, revealFocus } = data;
   return (
     <figure
       className="material-node"
       data-material={id}
+      data-root={Boolean(imageUrl)}
       data-active={active}
       data-dimmed={dimmed}
       data-expanded={expanded}
@@ -16,27 +17,19 @@ export function MaterialNode({ id, data }) {
       <Handle type="target" position={Position.Left} className="material-handle" />
       <button
         type="button"
-        className="material-bubble nodrag nopan"
+        className="material-bubble nodrag"
         aria-label={record.name}
         aria-pressed={active}
-        aria-describedby={active ? detailId : undefined}
-        onClick={() => select(id)}
+        aria-describedby={active ? 'active-description' : undefined}
+        onClick={(event) => select(id, event.detail === 0)}
         onFocus={(event) => revealFocus(id, event.currentTarget)}
       >
-        {imageUrl && <img src={imageUrl} alt="" draggable={false} />}
+        {imageUrl
+          ? <img src={imageUrl} alt="" draggable={false} />
+          : <NodeIcon id={id} />}
         {expanded && <span className="material-expanded" aria-hidden="true">✓</span>}
       </button>
-      <figcaption>
-        <span className="material-name">{record.name}</span>
-        {active && (
-          <div id={detailId} className="material-detail nopan">
-            <p>{record.description}</p>
-            {context.map(({ id: key, label, text }) => (
-              <p key={key}><strong>{label}.</strong> {text}</p>
-            ))}
-          </div>
-        )}
-      </figcaption>
+      <figcaption><span className="material-name">{record.name}</span></figcaption>
     </figure>
   );
 }

@@ -1,77 +1,79 @@
-# PRIMARG
+<p align="center">
+  <img src="./docs/media/primarg.png" alt="PRIMARG" width="420">
+</p>
 
-PRIMARG explora transformaciones industriales posibles de materias primas producidas en Argentina. La sesión empieza con petróleo, soja, maíz, madera y algodón. Desde esas cinco raíces se puede descubrir toda la red de 75 nodos y 79 conexiones.
+<p align="center"><strong>Todo tiene un origen.</strong></p>
 
-## Instalación y ejecución
+PRIMARG es un atlas interactivo de transformaciones productivas. Partí de una materia prima argentina y seguí sus conexiones para descubrir cómo se relaciona con materiales, procesos y productos de uso cotidiano.
 
-Instalá Node.js y npm. Usá Node.js 22.12 o superior de la serie 22, o Node.js 24 o superior, según el rango declarado en el proyecto. Los scripts de datos requieren Python 3.10 o superior. La prueba de interfaz usa una instalación local de Chrome, Edge o Chromium.
+La red incluye **5 materias primas, 75 nodos, 79 conexiones industriales y 30 productos elaborados**. Representa rutas productivas posibles. La geografía y las fuentes de cada ruta indican qué etapas se documentan en Argentina y cuáles tienen alcance internacional.
+
+![Inicio de PRIMARG con las cinco materias primas sobre el planisferio](./docs/media/inicio.webp)
+
+## Explorá el grafo
+
+Empezá por **petróleo, soja, maíz, madera o algodón**. Cada selección revela sus antecedentes y derivados inmediatos. Las flechas de la descripción permiten recorrer esas mismas relaciones. Algunas ramas convergen. El almidón de maíz y el papel para envases, por ejemplo, aparecen como insumos conjuntos del cartón corrugado.
+
+- **Exploración bidireccional.** Recorre una relación hacia sus antecedentes o hacia sus derivados. Las aclaraciones distinguen insumos conjuntos, aportes parciales y rutas alternativas.
+- **Historial y vista general.** Retrocedé a la selección y cámara anteriores o encuadrá todo lo descubierto. Los nodos se conservan durante la sesión.
+- **Escritorio y móvil.** Usá la rueda o los controles de zoom, arrastrá el lienzo y hacé pinza en una pantalla táctil. Con Tab podés recorrer los controles y con Enter o Espacio activar las burbujas y las flechas.
+- **Identidad MATERIA.** Las cinco imágenes originales y los 70 iconos SVG personalizados distinguen los nodos. La descripción, los nombres prioritarios y los controles se leen a escala de interfaz aunque cambie el zoom del grafo.
+
+| Una rama en exploración | Convergencia de materias primas |
+| --- | --- |
+| ![Rama de petróleo en Nafta petroquímica, con antecedentes y derivados](./docs/media/rama.webp) | ![Alimento balanceado con maíz y harina de soja como insumos conjuntos](./docs/media/convergencia.webp) |
+
+<details>
+<summary>Vista móvil</summary>
+
+<img src="./docs/media/movil.webp" alt="PRIMARG en móvil con la descripción del Maíz y las flechas de sus derivados" width="390">
+
+</details>
+
+## Ejecutalo localmente
+
+Requiere Node.js 22.12 o superior de la serie 22, o Node.js 24 o superior. Los scripts de datos requieren Python 3.10 o superior. Las pruebas de interfaz usan Chrome, Edge o Chromium instalado. Podés indicarle al runner otra ruta con `CHROME_PATH`.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Abrí la dirección que imprime Vite. Seleccioná una burbuja para ver su descripción y revelar sus antecedentes y derivados inmediatos. También podés usar Tab y activar el nodo con Enter o Espacio.
-
-- Arrastrá el fondo del lienzo y usá la rueda, la pinza táctil o los botones para ajustar el zoom.
-- **Retroceder** recupera la selección y la cámara previas. Los descubrimientos permanecen visibles.
-- **Encuadrar vista general** quita el foco de rama y encuadra todos los descubrimientos. Volver a pulsar la raíz seleccionada tiene el mismo efecto.
-- Recargar la página inicia una sesión nueva con las cinco raíces.
-
-Si PowerShell restringe el script de npm, usá `npm.cmd` en los comandos.
+Abrí la dirección que muestra Vite. En PowerShell podés usar `npm.cmd` si la política de ejecución restringe `npm`.
 
 | Tarea | Comando |
 | --- | --- |
-| Regenerar el catálogo desde Markdown | `python scripts/generate_graph.py` |
-| Validar el JSON existente | `python scripts/validate_graph.py` |
+| Regenerar el catálogo | `python scripts/generate_graph.py` |
+| Validar el catálogo | `python scripts/validate_graph.py` |
 | Ejecutar todas las pruebas | `npm test` |
-| Ejecutar solo las pruebas de datos | `npm run test:data` |
-| Ejecutar solo las pruebas de exploración | `npm run test:graph` |
-| Ejecutar solo las pruebas de navegador | `npm run test:browser` |
-| Compilar para producción en `dist/` | `npm run build` |
-| Servir localmente la compilación | `npm run preview` |
+| Ejecutar pruebas por separado | `npm run test:data`, `npm run test:graph`, `npm run test:browser` |
+| Compilar la aplicación | `npm run build` |
+| Previsualizar la compilación | `npm run preview` |
 
-La prueba de navegador busca un ejecutable local en ubicaciones habituales. Para una instalación en otra ruta, configurá `CHROME_PATH` con la ruta completa antes de correr la prueba. Puppeteer Core abre una sesión temporal y Vite sirve la aplicación en una dirección local.
+## Cómo está hecho
 
-Versiones instaladas durante el Encargo 01: Node.js 24.19.0, npm 11.17.0, Python 3.14.6, React y React DOM 19.3.1, Vite 8.4.2, React Flow 13.1.0 y Puppeteer Core 24.43.1. `package-lock.json` registra las dependencias resueltas para que `npm ci` reproduzca la instalación.
+**React y JavaScript** manejan la sesión en memoria. Las burbujas y las flechas llaman a la misma acción de selección. **React Flow** dibuja los nodos y las aristas, procesa los gestos y controla la cámara. La capa de lectura usa las coordenadas del viewport para situar la tarjeta en escritorio. En móvil, la tarjeta ocupa una fila desplazable debajo del lienzo. **Vite** construye los archivos estáticos en `dist/`.
 
-## Estructura
+**Python** convierte las tablas maestras de INFO en `graph.json` y valida sus relaciones de forma offline. El modelo versionado guarda IDs de raíces, nodos, aristas dirigidas, grupos AND y OR, fuentes y requisitos externos. Las coordenadas fijas del lienzo y los trazados SVG se mantienen por ID, en archivos independientes. [Contenido educativo y fuentes](./docs/PRIMARG_CONTENT.md) · [Arquitectura](./docs/PRIMARG_ARCHITECTURE.md)
 
-| Ruta | Responsabilidad |
+| Carpeta | Contenido |
 | --- | --- |
-| `docs/` | Documentación del proyecto. INFO mantiene las tablas maestras en `PRIMARG_CONTENT.md`. |
-| `public/assets/images/` | Cinco imágenes WebP aprobadas, generadas con ChatGPT. Cada archivo se llama igual que el ID de su materia prima. |
-| `scripts/` | Conversión y validación de datos con la biblioteca estándar de Python. |
-| `src/data/graph.json` | Catálogo generado en UTF-8, con nodos, conexiones, grupos, fuentes y requisitos externos. |
-| `src/data/layout.json` | Coordenadas fijas del centro de cada burbuja, por ID. |
-| `src/main.jsx` | Punto de entrada de React y encabezado de la pantalla inicial. |
-| `src/components/` | Lienzo de React Flow, burbujas, conexiones industriales y controles. |
-| `src/utils/` | Índices, profundidad, transiciones del estado y texto de relaciones. |
-| `src/hooks/` | Encuadre y movimientos de cámara de React Flow. |
-| `src/styles/` | Paleta MATERIA y estilos de la pantalla preliminar. |
-| `tests/` | Pruebas de datos, exploración e integración en Chromium. |
+| `src/components/`, `src/hooks/`, `src/utils/` | Presentación, gestos, cámara y lógica de exploración. |
+| `src/data/` | Catálogo generado, layout e iconografía. |
+| `src/styles/` | Estilos y estados visuales MATERIA. |
+| `public/assets/` | Imágenes, tipografías con sus licencias y planisferio local. |
+| `scripts/` | Generación y validación del catálogo, y generación del mapa. |
+| `tests/` | Pruebas de datos, navegación y navegador. |
+| `docs/` | Contenido, decisiones, guía visual y capturas del proyecto. |
 
-## De las tablas al navegador
+### Créditos y recursos
 
-**Python** lee las tablas de las secciones 10, 11, 12 y 15 por sus encabezados, traduce a listas los campos de códigos y conserva los textos en español. La matriz de la sección 12.3 queda en `externalRequirements` y los requisitos de cada conexión quedan en su campo `requirements`. Al encontrar una fila inválida, el generador indica la sección y la línea. Después de validar el catálogo, reemplaza el JSON completo en una sola operación. Podés ejecutar el validador por separado sobre el JSON generado o pasarle la ruta de otra copia.
+- **Cabin** variable y **Montserrat 900** se sirven desde archivos WOFF2 locales. Las licencias SIL OFL 1.1 están incluidas. [Cabin](./public/assets/fonts/OFL-Cabin.txt) · [Montserrat](./public/assets/fonts/OFL-Montserrat.txt)
+- **Mapamundi:** Natural Earth v5.1.2, dominio público. Usa *Admin 0 Countries, Argentina POV* y *Admin 0 Antarctic Claims*. La proyección Equal Earth y la generalización permiten usarlo como fondo. El sector antártico aparece con trazo discontinuo. Queda cotejar esta representación con el IGN antes de una publicación oficial. [Países](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries_arg.geojson) · [Reclamos antárticos](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_antarctic_claims.geojson) · [Términos de uso](https://www.naturalearthdata.com/about/terms-of-use/) · [Pautas del IGN](https://www.ign.gob.ar/descargas/geografia/instructivo_revision.pdf#page=20)
+- **Imágenes de las raíces:** ilustraciones generadas con ChatGPT y aprobadas para el proyecto. **Iconografía:** trazados originales de PRIMARG. El logotipo sigue la guía escrita de MATERIA. Queda cotejarlo con la referencia gráfica original. [Guía visual](./docs/PRIMARG_DESIGN.md)
 
-**React** importa el JSON con Vite. Los índices de aristas entrantes y salientes permiten revelar los vecinos en ambos sentidos. Las aristas mantienen su dirección industrial y aparecen cuando están visibles sus dos extremos. El estado usa conjuntos de IDs para los nodos visibles y los expandidos, además de la selección, los orígenes activos y el historial. Cada nodo compartido tiene un solo ID, tamaño y posición, aunque se alcance desde varias ramas.
+Para regenerar el mapa descargá los dos GeoJSON anteriores y ejecutá `python scripts/generate_map.py paises.geojson antartida.geojson` desde la raíz. La aplicación usa el SVG local.
 
-**React Flow** recibe los nodos visibles con su `id`, `position`, `type` y `data`. Los registros `nodeTypes` y `edgeTypes` conectan esa información con `MaterialNode` e `IndustrialEdge`. El layout ubica las raíces en el centro y los derivados en sectores exteriores. Una búsqueda en anchura desde las cinco raíces calcula, siguiendo la dirección industrial, la distancia mínima que determina los diámetros de 128, 100, 80, 64 o 52 px.
+### Ampliar la red
 
-La cámara prioriza la burbuja, el nombre y la descripción activa. Incluye los vecinos cuando caben a una escala de lectura cómoda. El historial guarda la cámara antes de seleccionar o pasar a vista general. El zoom y el arrastre manuales no crean entradas. Si está activada la reducción de movimiento del sistema, los cambios de encuadre son inmediatos.
-
-**Relaciones industriales.** Las rutas alternativas OR se dibujan con línea discontinua. Los nombres accesibles y los textos de las conexiones identifican el tipo de relación. El texto bajo un nodo AND enumera sus insumos conjuntos aun cuando alguno siga oculto. Bajo un nodo OR aparecen sus entradas alternativas. Por ejemplo, el MEG permite descubrir PET y su aclaración indica también el PTA requerido en la ruta.
-
-## Actualizar el catálogo en futuras versiones
-
-1. Agregá el registro con un ID estable en la sección 10 de INFO. Documentá las relaciones, grupos y referencias en las secciones 11, 12 y 15 según corresponda.
-2. Revisá los recuentos esperados de la nueva versión en `V1_EXPECTED` antes de regenerar un catálogo ampliado. El validador también admite `--sin-perfil-v1` para comprobar la integridad de un JSON de trabajo sin comparar sus cifras con las de V1.
-3. Regenerá el JSON desde Markdown y agregá las coordenadas del nuevo ID en `src/data/layout.json`. Ubicá la burbuja en el sector que corresponda y revisá el espacio de su etiqueta y descripción. Si cambia el conjunto de raíces, revisá también su orden, las imágenes y el encuadre inicial.
-4. Repetí la validación, las pruebas y el build.
-
-La validación comprueba estructura, referencias internas y recorridos dirigidos. La revisión científica y la vigencia de los enlaces siguen a cargo de la revisión de contenido.
-
-## Repositorio
-
-La rama `main` de [Martocarp/PrimARG](https://github.com/Martocarp/PrimARG) es el destino autorizado para el Encargo 02. El diseño definitivo, la iconografía de los 70 derivados y la revisión visual y de accesibilidad están previstos para encargos posteriores. Cada publicación o cambio remoto requiere la autorización correspondiente.
+Para una futura versión, agregá los registros y sus fuentes en las tablas de INFO, actualizá el perfil de validación si cambian los recuentos, regenerá el catálogo y asigná coordenadas e iconos a los IDs nuevos. Las pruebas verifican la integridad estructural y la interacción. La revisión científica, las fuentes y la accesibilidad en dispositivos reales requieren su propia comprobación antes de publicar. [Documento maestro](./docs/PRIMARG_MASTER.md)

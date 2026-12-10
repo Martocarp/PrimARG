@@ -1,10 +1,10 @@
 # PRIMARG — Documento maestro
 
-**Versión:** 0.3 · fundamentos y grafo interactivo
+**Versión:** 0.5 · experiencia móvil y navegación textual
 
 **Fecha:** 10 de diciembre de 2026
 
-**Estado:** fundamentos y exploración del grafo implementados. Dirección visual aprobada para el diseño definitivo.
+**Estado:** fundamentos, exploración, identidad visual, gestos y lectura desacoplada del zoom implementados. La entrega del Encargo 04 queda en la copia local.
 
 **Responsable:** CONTROL. **Autoridad final:** propietario.
 
@@ -38,11 +38,17 @@ Diferenciar transformación directa, rutas agrupadas, alternativas y aportes con
 
 **Recursos aprobados:** cinco imágenes macro generadas para las materias primas, incluidas en `public/assets/images/` con nombres iguales a sus IDs y extensión `.webp`. Para los 70 nodos restantes, iconografía SVG simple, lineal, cálida y monocromática, a cargo de Codex; trazos uniformes, fondos transparentes y color adaptable a selección. No generar ni buscar 70 fotografías. Evitar iconos genéricos indistinguibles. Las cinco imágenes son ilustraciones generadas, no fotografías documentales; registrar procedencia en la documentación. La tipografía exacta del logo y el recurso cartográfico final siguen pendientes de validación; no inventar mapas ni afirmar licencias no comprobadas.
 
+**Implementado en el Encargo 03.** Cabin y Montserrat se sirven en WOFF2 locales con sus licencias. El logotipo aproxima la guía escrita y queda pendiente de cotejo con la referencia gráfica exacta. Los 70 derivados tienen trazados propios. El planisferio fijo proviene de Natural Earth con perspectiva argentina y representa el reclamo antártico con una línea discontinua. La revisión cartográfica para publicación oficial sigue pendiente.
+
 ## 5. Arquitectura y tecnologías
 
 **CONFIRMADO:** React, Vite, JavaScript, HTML y CSS; React Flow para el lienzo y Python como herramienta auxiliar de conversión y validación offline. No backend permanente, base de datos, cuentas, autenticación ni servicios pagos obligatorios. Separar contenido, lógica y presentación; código mantenible y comprensible para que el propietario pueda aprender React Flow y Python.
 
 **CONFIRMADO e implementado:** JSON generado de las tablas maestras, coordenadas fijas por ID, tamaños por profundidad dirigida mínima, estado nativo de React, historial de selección y cámara, y pruebas de datos, lógica e interacción. La sesión empieza con las cinco raíces y se reinicia al recargar la página. LocalStorage sigue **PROPUESTO**. Ver `PRIMARG_ARCHITECTURE.md` para el funcionamiento y los ajustes pendientes.
+
+La cámara del Encargo 03 mide la selección y su texto, incorpora el nodo anterior y los vecinos cuando cabe el contexto, y limita los saltos entre selecciones. Se acortaron tramos del layout con ajustes por ID.
+
+El Encargo 04 incorpora flechas para todos los antecedentes y derivados inmediatos. Las flechas y las burbujas comparten selección, descubrimientos, historial y cámara. La descripción permanece a escala de lectura y ocupa una fila inferior desplazable en la vista compacta. El arrastre con un dedo y la pinza actúan en el lienzo. Un gesto que supera el umbral de arrastre o usa dos dedos conserva la selección previa.
 
 ## 6. Roles y metodología
 
@@ -65,9 +71,9 @@ Cada prompt de Codex debe indicar contexto, objetivo, alcance, requisitos funcio
 | 0 — Organización | Completada operativamente | Contextualizar Codex mediante documentos y primer encargo. |
 | 1 — Contenido | Aprobada para implementar | Mantener catálogo; revisión de fuentes y exactitud antes de publicar. |
 | 2 — Arquitectura | Base implementada | Conversión y validación offline, datos locales, layout, estado de sesión y cámara. |
-| 3 — Diseño | Dirección aprobada | Validar logo, cartografía, contraste, móvil y mockups durante implementación. |
-| 4 — Implementación | Grafo interactivo implementado | Pendientes los SVG definitivos, el refinamiento visual y la revisión integral de accesibilidad. |
-| 5 — Publicación | Aplicación pendiente de despliegue | GitHub autorizado para el código del Encargo 02. Quedan la revisión integral, licencias y publicación de la aplicación bajo autorización. |
+| 3 — Diseño | MATERIA implementada | Cotejar el logotipo, revisar la cartografía y completar la auditoría de accesibilidad. |
+| 4 — Implementación | Grafo e identidad visual implementados | Revisar en dispositivos reales y afinar los recorridos de convergencia más dispersos. |
+| 5 — Publicación | Aplicación pendiente de despliegue | La rama pública corresponde al Encargo 02. Una publicación posterior requiere autorización. |
 
 El trabajo de INFO y DISEÑO se realizó en paralelo por decisión del propietario. No iniciar automáticamente tareas ajenas al encargo vigente.
 
@@ -89,7 +95,9 @@ V2: nuevas materias primas y ramificaciones después de publicar el portfolio; f
 | 2026-12-10 | 0.2 | Paquete inicial con documentos y recursos; conversión a WebP de las cinco imágenes. | Preparado por CONTROL |
 | 2026-12-10 | 0.3 | Encargos 01 y 02. Fundamentos, datos generados y exploración progresiva de las 79 aristas con cámara e historial. | Implementado |
 | 2026-12-10 | 0.3 | GitHub `Martocarp/PrimARG`, rama `main`. Autorización expresa para los commits y el push normal del Encargo 02, sin despliegue. | Autorización acotada al encargo |
+| 2026-12-10 | 0.4 | Encargo 03. Identidad MATERIA, 70 iconos SVG, mapa, tipografías locales, cámara contextual y auditoría de exclusiones. | Implementado localmente |
+| 2026-12-10 | 0.5 | Encargo 04. Gestos, lectura independiente del zoom, flechas industriales, capturas públicas y mantenimiento permanente de exclusiones. | Implementado localmente |
 
 ## 10. Próxima acción
 
-El Encargo 03 queda a la espera del prompt de CONTROL. El grafo ya ofrece una representación provisional y deja pendientes el logotipo, la cartografía, la tipografía completa, la iconografía derivada y la revisión visual y accesible integral.
+Antes de publicar la V1, revisar el funcionamiento en dispositivos físicos y con lectores de pantalla, cotejar logotipo y cartografía, y completar la revisión editorial de fuentes. La publicación requiere autorización expresa.
